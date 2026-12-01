@@ -51,3 +51,30 @@ for (const project of projects) {
   }
 }
 console.log('Verified original-figure crop bounds, deployment-safe clip paths, and chart values.');
+
+// Every local file a page references must ship, including posters and preview images.
+import { publications } from '../dist/content.js';
+import { access } from 'node:fs/promises';
+const pages = [['index.html', home], ...await Promise.all(projects.map(async p => [`work/${p.id}/index.html`, await readFile(new URL(`work/${p.id}/index.html`, root), 'utf8')]))];
+for (const [name, html] of pages) {
+  for (const [, ref] of html.matchAll(/(?:src|href|poster)="((?:assets|work)\/[^"#?]*)/g)) {
+    const file = ref.endsWith('/') ? `${ref}index.html` : ref;
+    await access(new URL(file, root)).catch(() => assert.fail(`Missing file ${ref} referenced by ${name}`));
+  }
+  for (const property of ['og:title', 'og:description', 'og:image', 'og:url']) {
+    assert.ok(html.includes(`property="${property}"`), `Missing ${property}: ${name}`);
+  }
+  const image = html.match(/property="og:image" content="https:\/\/tonyguo30\.github\.io\/research-portfolio\/([^"]+)"/)?.[1];
+  assert.ok(image, `Preview image must be absolute: ${name}`);
+  await access(new URL(image, root)).catch(() => assert.fail(`Missing preview image ${image}: ${name}`));
+}
+const parallaxPage = pages.find(([name]) => name.startsWith('work/parallax/'))[1];
+for (const html of [home, parallaxPage]) assert.ok(html.includes('assets/parallax-teaser.mp4') && html.includes('class="teaser-toggle"'), 'Missing Parallax demo loop');
+for (const publication of publications.filter(p => p.bibtex)) {
+  const key = publication.bibtex.match(/^@\w+\{([^,]+),/)[1];
+  assert.ok(home.includes(key), `Missing citation on homepage: ${key}`);
+  const casePage = pages.find(([name]) => name === `work/${publication.project}/index.html`)[1];
+  assert.ok(casePage.includes(key), `Missing citation on case study: ${key}`);
+}
+assert.ok(home.includes('class="hero-agenda"'), 'Missing research agenda');
+console.log('Verified local files, link previews, the Parallax demo loop, citations, and the research agenda.');

@@ -126,3 +126,9 @@ export function evidenceVisual(p){
   }
   return '';
 }
+
+// Silent looping excerpt. Without JavaScript it is an ordinary video with controls;
+// teaser.js removes the controls, plays it only while visible, and adds a pause button.
+export function demoLoopVideo(loop, label='System demo · silent loop') {
+  return `<div class="teaser-frame"><video class="teaser-video" muted loop playsinline controls preload="none" poster="${loop.poster}" width="${loop.width}" height="${loop.height}" aria-label="${loop.label}"><source src="${loop.src}" type="video/mp4"></video><span class="teaser-label" aria-hidden="true">${label}</span><button type="button" class="teaser-toggle" hidden>Pause</button></div>`;
+}

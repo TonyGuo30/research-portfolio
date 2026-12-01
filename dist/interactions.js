@@ -173,6 +173,21 @@ export function initializeInteractions(projects) {
       status.textContent = 'Copy unavailable. Select the email address above to copy it.';
     }
   });
+  document.querySelectorAll('.copy-cite').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const source = document.getElementById(button.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+        button.textContent = 'Copied ✓';
+      } catch {
+        // Fall back to selecting the citation so it can be copied manually.
+        getSelection().selectAllChildren(source);
+        button.textContent = 'Selected · press ⌘/Ctrl C';
+      }
+      setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2400);
+    });
+  });
   document.querySelectorAll('.case-detail').forEach(detail=>detail.addEventListener('toggle',refreshReading));
   initializeViewer();
   addEventListener('scroll', refreshReading, {passive:true});

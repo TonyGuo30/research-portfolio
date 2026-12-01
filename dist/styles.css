@@ -517,3 +517,37 @@ html:not(.js-ready) .view-switch{display:none}
   .evidence-reference {min-height:44px;min-width:44px;padding:3px 5px}
   .evidence-reset {min-height:44px}
 }
+
+/* Phase 0 · research agenda, demo loop, citations */
+.hero-agenda{list-style:none;margin:0 0 30px;padding:0;max-width:560px;border-top:1px solid var(--line)}
+.hero-agenda li{display:grid;grid-template-columns:9.4em minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.agenda-theme{font:10px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.agenda-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.agenda-question{font-size:14px;line-height:1.45;color:var(--ink)}
+.agenda-work{font-size:12px;color:var(--muted)}
+.agenda-work a{color:var(--olive);text-underline-offset:3px}
+.agenda-work a:hover{color:var(--ink)}
+.teaser-frame{position:relative;aspect-ratio:16/9;background:#fff;overflow:hidden}
+.teaser-video{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.teaser-label{position:absolute;left:10px;bottom:10px;font:9px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink);background:#ffffffe0;border:1px solid var(--line);border-radius:99px;padding:6px 9px;pointer-events:none}
+.teaser-toggle{position:absolute;right:10px;bottom:10px;min-width:58px;font:11px/1 var(--sans);color:var(--ink);background:#ffffffeb;border:1px solid var(--line);border-radius:99px;padding:6px 11px;cursor:pointer}
+.teaser-toggle:hover{background:var(--accent)}
+.teaser-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html:not(.js-ready) .teaser-label{display:none}
+.folio-teaser{padding:0}
+.folio-teaser .teaser-frame{width:100%;height:100%;aspect-ratio:auto}
+.case-teaser{margin:0 0 36px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:end}
+.case-teaser .teaser-frame{border:1px solid var(--line);border-radius:6px}
+.case-teaser p{font-size:14px;line-height:1.6;color:var(--muted);margin:0;max-width:38ch}
+.case-teaser p a{display:inline-block;margin-top:10px;color:var(--ink);font-weight:700;text-underline-offset:4px}
+.cite-block{margin:18px 0 0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden;max-width:820px}
+.publication .cite-block{margin-left:56px}
+.source-detail .cite-block:last-child{margin-bottom:24px}
+.cite-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font:10px/1.6 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.copy-cite{font:11px/1 var(--sans);text-transform:none;letter-spacing:0;background:var(--accent);color:var(--ink);border:0;border-radius:99px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.cite-block pre{margin:0;padding:12px;overflow:auto;font:11px/1.6 var(--mono);color:var(--ink);white-space:pre}
+@media(max-width:760px){
+  .hero-agenda li{grid-template-columns:1fr;gap:4px}
+  .case-teaser{grid-template-columns:1fr;gap:12px}
+  .publication .cite-block{margin-left:0}
+}

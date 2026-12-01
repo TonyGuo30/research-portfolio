@@ -1,7 +1,7 @@
-// Editorial content is kept separate from rendering. See docs/content-audit.md for sources.
+// Editorial content is kept separate from rendering. Each project's `source` field records its evidence.
 export const projects = [
   {
-    id: 'prediction-to-execution', number: '02', category: 'HCI · LLM evaluation', title: 'From Prediction to Execution',
+    id: 'prediction-to-execution', number: '04', category: 'HCI · LLM evaluation', title: 'From Prediction to Execution',
     subtitle: 'A plausible prediction is only the beginning.',
     summary: 'I designed a benchmark to test when six LLMs can choose the right predictive model for an HCI task and when they can produce a specification that runs.',
     meta: 'First author · In submission to CHI 2027', role: 'First author',
@@ -24,8 +24,8 @@ export const projects = [
     },
     questionNext: 'How can an interface help analysts inspect, repair, and negotiate a candidate model before trusting its output?',
     evaluation: 'A next step is to study interactive inspection and repair with practitioners. The current benchmark checks formalization against explicit computational references; it does not establish behavioral validity with real users or practical benefit for analysts.',
-    links: [{label:'View methodology figure',url:'assets/prediction-to-execution-overview.png'}],
-    image:{src:'assets/prediction-to-execution-overview.png',width:1365,height:768,alt:'Figure 1 from From Prediction to Execution: benchmark construction, direct prediction and hybrid formalization, and stage-specific evaluation outcomes.'},
+    links: [{label:'View methodology figure',url:'assets/prediction-to-execution-overview.webp'}],
+    image:{src:'assets/prediction-to-execution-overview.webp',width:1365,height:768,alt:'Figure 1 from From Prediction to Execution: benchmark construction, direct prediction and hybrid formalization, and stage-specific evaluation outcomes.'},
     caption:'Figure 1 from the manuscript · benchmark construction, formalization, and stage-specific evaluation.',
     source:'Source: From Prediction to Execution: A Stage-Aware Evaluation of LLM-Assisted Formalization in Predictive HCI, supplied manuscript, abstract, Sections 3–6, and Tables 3–4. First-author role and CHI 2027 submission status confirmed by Tony.'
   },
@@ -46,15 +46,16 @@ export const projects = [
     evidence: 'Five researchers informed the original design. In the later evaluation, eight researchers used Parallax for literature synthesis and four used it for network analysis.',
     questionNext: 'When an agent misreads a researcher’s actions, how can the researcher correct its understanding?',
     evaluation: 'Observable activity does not fully reveal intent: opening a paper may signal uncertainty, and changing a visualization may be exploration rather than commitment. Future work should make grounding repair easier and examine what to capture, retain, or exclude across longer workflows and more applications.',
-    links: [{label:'Explore the Grounding Loop',url:'assets/parallax-overview.png'}],
-    image:{src:'assets/parallax-overview.png',width:1740,height:874,alt:'Parallax Figure 1: grounding asymmetry between conversation and applications, the Route–Work–Read Back–Ground loop, and its Literature Synthesis and Network Analysis instantiations.'},
+    links: [{label:'Explore the Grounding Loop',url:'assets/parallax-overview.webp'}],
+    image:{src:'assets/parallax-overview.webp',width:1740,height:874,alt:'Parallax Figure 1: grounding asymmetry between conversation and applications, the Route–Work–Read Back–Ground loop, and its Literature Synthesis and Network Analysis instantiations.'},
     caption: 'Figure 1 from the Parallax manuscript · grounding asymmetry, the Grounding Loop, and two research workflows.',
+    demoLoop: {src:'assets/parallax-teaser.mp4',poster:'assets/parallax-teaser-poster.jpg',width:1280,height:720,label:'Silent 30-second excerpt from the Parallax system demo: the Grounding Loop, a researcher highlighting a PDF, and the agent reading that highlight back into its reply.',caption:'30-second silent excerpt from the system demo: the Grounding Loop, then a PDF highlight read back into the agent’s reply.',full:'work/parallax/#demo-video',fullLabel:'Watch the full 8-minute demo'},
     figures: [
       {id:'demo-highlight',section:'walkthrough',focus:{crop:[0,228,724,174],box:[7,270,704,61],references:[['highlights a caption',55]]},title:'Highlight',src:'assets/parallax-demo-highlight.webp',width:724,height:466,alt:'A yellow highlight covers a chart caption on page 2 in Zotero, with a comment being entered below it.',caption:'In Zotero, the researcher highlights a caption about growth in human–AI research and begins a note on the passage.',source:'Parallax system demo'},
       {id:'demo-checkpoint',section:'walkthrough',focus:{crop:[0,23,844,115],box:[3,93,838,40],references:[['P004',36],['seven highlights',378],['page 2',500]]},title:'Read back',src:'assets/parallax-demo-checkpoint.webp',width:844,height:319,alt:'The Annotation Checkpoint lists the survey as P004 with seven highlights on pages 1, 2, 3, and 7.',caption:'Back in Parallax, the survey appears as P004 with seven highlights, including evidence from page 2.',source:'Parallax system demo'},
       {id:'demo-reply',section:'walkthrough',focus:{crop:[0,43,844,139],box:[15,88,807,57],references:[['six annotated papers',423]]},title:'Respond',src:'assets/parallax-demo-reply.webp',width:844,height:219,alt:'The researcher asks what to do next. The reply recommends synthesis because six selected papers have annotations, and asks for an evidence and outline review.',caption:'Asked what to do next, Parallax recommends reviewing the six annotated papers and confirming the outline before drafting.',source:'Parallax system demo'},
-      {id:'grounding-comparison',number:2,section:'method',title:'Beyond the conversation',src:'assets/parallax-grounding-comparison.png',width:1732,height:689,alt:'Parallax Figure 2 compares conversational grounding through chat history with shared-workspace grounding through interactions, artifacts, and chat history.',caption:'Shared-workspace grounding includes interactions and artifacts alongside conversation history.',source:'Supplied Parallax manuscript · Figure 2 · p. 8'},
-      {id:'research-workflows',number:3,section:'method',title:'Two workflows, one grounding loop',src:'assets/parallax-research-workflows.png',width:1796,height:1188,alt:'Parallax Figure 3 shows the shared routing, work, read-back, and grounding workflow, followed by literature synthesis with a browser and PDF reader and network analysis with Gephi.',caption:'Literature synthesis and network analysis connect situated work to traceable, task-relevant evidence.',source:'Supplied Parallax manuscript · Figure 3 · p. 13'}
+      {id:'grounding-comparison',number:2,section:'method',title:'Beyond the conversation',src:'assets/parallax-grounding-comparison.webp',width:1732,height:689,alt:'Parallax Figure 2 compares conversational grounding through chat history with shared-workspace grounding through interactions, artifacts, and chat history.',caption:'Shared-workspace grounding includes interactions and artifacts alongside conversation history.',source:'Supplied Parallax manuscript · Figure 2 · p. 8'},
+      {id:'research-workflows',number:3,section:'method',title:'Two workflows, one grounding loop',src:'assets/parallax-research-workflows.webp',width:1796,height:1188,alt:'Parallax Figure 3 shows the shared routing, work, read-back, and grounding workflow, followed by literature synthesis with a browser and PDF reader and network analysis with Gephi.',caption:'Literature synthesis and network analysis connect situated work to traceable, task-relevant evidence.',source:'Supplied Parallax manuscript · Figure 3 · p. 13'}
     ],
     source: 'Source: Parallax: Addressing Grounding Asymmetry in Human–Agent Collaboration Across Conversation and Applications, supplied manuscript, Figure 1 and Sections 3–8. Individual contribution follows the supplied CV; CHI 2027 submission status confirmed by Tony; study findings are team-level results.'
   },
@@ -76,18 +77,18 @@ export const projects = [
     evidenceDetail: 'Participants rated ChatGPT higher for immersion and for whether the result was worth the effort.',
     questionNext: 'How can a spatial workspace help people move from expanding ideas to a coherent outcome?',
     evaluation: 'A next design iteration could connect spatial exploration to focused synthesis while preserving unfinished branches and user ownership. Evaluating longer-term use would help distinguish first-use friction from sustained benefits; the existing study does not isolate spatial interaction from other system differences.',
-    links:[{label:'Explore the system figure',url:'assets/enactivecanvas-overview.png'}],
-    image:{src:'assets/enactivecanvas-overview.png',width:3877,height:2254,alt:'EnactiveCanvas Figure 1 showing the actual canvas interface, spatial idea variation, layered thinking pathways, and the human–AI context panel.'},
+    links:[{label:'Explore the system figure',url:'assets/enactivecanvas-overview.webp'}],
+    image:{src:'assets/enactivecanvas-overview.webp',width:3877,height:2254,alt:'EnactiveCanvas Figure 1 showing the actual canvas interface, spatial idea variation, layered thinking pathways, and the human–AI context panel.'},
     caption:'Figure 1. A designer selects notes on the canvas. Their content becomes part of the next AI request, and the context panel shows the material in scope.',
     figures: [
-      {id:'design-space',number:2,section:'method',title:'Mapping thought to space',src:'assets/enactivecanvas-design-space.png',width:1786,height:776,alt:'EnactiveCanvas Figure 2 maps ten spatial properties, including scale, boundary, distance, and orientation, to cognitive dimensions such as granularity, problem scope, semantic relatedness, and perspective.',caption:'The paper’s design space connects spatial properties to shifts in design cognition.',source:'Supplied EnactiveCanvas manuscript · Figure 2 · p. 6'},
-      {id:'interaction-features',number:3,section:'method',title:'A vocabulary of spatial actions',src:'assets/enactivecanvas-interactions.png',width:1796,height:1242,alt:'EnactiveCanvas Figure 3 illustrates ten interaction features: intent, viewport context, follow-up questions, directional idea variation, divergence, convergence, merging, reflection, sub-canvases, and layers with ratings and connections.',caption:'Ten interaction features support context control, idea generation, reflection, and organization.',source:'Supplied EnactiveCanvas manuscript · Figure 3 · p. 9'},
-      {id:'participant-canvases',number:5,section:'evidence',title:'What participants made',src:'assets/enactivecanvas-participant-canvases.png',width:1776,height:1017,alt:'EnactiveCanvas Figure 5 presents participant-created canvases. Panel A shows two longitudinal-study examples; panel B shows examples from the lab study, with branched notes and intent nodes.',caption:'Participant-created canvases from the longitudinal study (A) and lab study (B).',source:'Supplied EnactiveCanvas manuscript · Figure 5 · p. 14'}
+      {id:'design-space',number:2,section:'method',title:'Mapping thought to space',src:'assets/enactivecanvas-design-space.webp',width:1786,height:776,alt:'EnactiveCanvas Figure 2 maps ten spatial properties, including scale, boundary, distance, and orientation, to cognitive dimensions such as granularity, problem scope, semantic relatedness, and perspective.',caption:'The paper’s design space connects spatial properties to shifts in design cognition.',source:'Supplied EnactiveCanvas manuscript · Figure 2 · p. 6'},
+      {id:'interaction-features',number:3,section:'method',title:'A vocabulary of spatial actions',src:'assets/enactivecanvas-interactions.webp',width:1796,height:1242,alt:'EnactiveCanvas Figure 3 illustrates ten interaction features: intent, viewport context, follow-up questions, directional idea variation, divergence, convergence, merging, reflection, sub-canvases, and layers with ratings and connections.',caption:'Ten interaction features support context control, idea generation, reflection, and organization.',source:'Supplied EnactiveCanvas manuscript · Figure 3 · p. 9'},
+      {id:'participant-canvases',number:5,section:'evidence',title:'What participants made',src:'assets/enactivecanvas-participant-canvases.webp',width:1776,height:1017,alt:'EnactiveCanvas Figure 5 presents participant-created canvases. Panel A shows two longitudinal-study examples; panel B shows examples from the lab study, with branched notes and intent nodes.',caption:'Participant-created canvases from the longitudinal study (A) and lab study (B).',source:'Supplied EnactiveCanvas manuscript · Figure 5 · p. 14'}
     ],
     source:'Source: Spatial–Cognitive Mappings for Ill-Defined Design with AI: A Design Space and Its Instantiation in EnactiveCanvas, supplied manuscript, Sections 4–7. Contribution scope and CHI 2027 submission status confirmed by Tony; evaluation findings are team-level results.'
   },
   {
-    id: 'virt-lab', number: '04', category: 'Multi-agent systems', title: 'VirT-Lab',
+    id: 'virt-lab', number: '02', category: 'Multi-agent systems', title: 'VirT-Lab',
     subtitle: 'A testbed for exploring how teams coordinate.',
     summary: 'I built the backend that schedules agent actions and keeps simulated teams in sync as they move and communicate.',
     meta: '2025 · Collaborative research · UIST demo', role: 'Backend development & performance optimization',
@@ -104,12 +105,12 @@ export const projects = [
     questionNext: 'When do patterns in an agent simulation tell us something meaningful about human teams?',
     evaluation: 'Simulation realism and human-team validity need to be evaluated separately from software performance. More realistic-looking behavior alone does not establish that a simulation predicts human collaboration.',
     links: [{label:'UIST paper',url:'https://doi.org/10.1145/3746058.3758994'},{label:'Scaling study and discussion',url:'https://arxiv.org/html/2510.08242v1#S6.SS1'},{label:'SEA workshop paper',url:'https://openreview.net/forum?id=BX1BnepTZO'}],
-    image:{src:'assets/virt-lab-overview.png',width:2066,height:940,alt:'VirT-Lab Figure 1: natural-language scenario initialization, agents and entities in a 2D environment, a simulation manager coordinating decisions and updates, and team and agent performance outputs.'},
+    image:{src:'assets/virt-lab-overview.webp',width:2066,height:940,alt:'VirT-Lab Figure 1: natural-language scenario initialization, agents and entities in a 2D environment, a simulation manager coordinating decisions and updates, and team and agent performance outputs.'},
     caption: 'Figure 1 from the extended preprint · scenario setup, agent–environment interaction, and simulation outcomes.',
     source: 'Individual contribution: supplied CV. System and evaluation scope: UIST paper and extended preprint. Teaser figure: Simulating Teams with LLM Agents: Interactive 2D Environments for Studying Human–AI Dynamics, supplied arXiv:2510.08242v1, Figure 1.'
   },
   {
-    teaser: {src:'assets/hidden-in-plain-text-teaser-v2.png',width:1774,height:887,alt:'AI-generated method overview: social-web carriers enter ingestion, sparse or dense retrieval, and generation. Optional sanitization and normalization act at ingestion; attribution gating acts at generation. Evaluation covers attack success, rank shift, answer utility, and latency.',caption:'Method overview (AI-generated) · Social-web carriers, RAG defenses, and evaluation.'},
+    teaser: {src:'assets/hidden-in-plain-text-teaser-v2.webp',width:1774,height:887,alt:'AI-generated method overview: social-web carriers enter ingestion, sparse or dense retrieval, and generation. Optional sanitization and normalization act at ingestion; attribution gating acts at generation. Evaluation covers attack success, rank shift, answer utility, and latency.',caption:'Method overview (AI-generated) · Social-web carriers, RAG defenses, and evaluation.'},
     id: 'hidden-in-plain-text', number: '05', category: 'NLP · Trustworthy AI', title: 'Hidden-in-Plain-Text',
     subtitle: 'Testing the boundary between evidence and instruction.',
     summary: 'With Ziqi Wei, I developed a benchmark to test whether instructions embedded in retrieved web content change an AI system’s answer.',
@@ -125,12 +126,12 @@ export const projects = [
     evidence: 'Table 1 reports the percentage of queries for which the model followed an embedded instruction. Each content type receives equal weight in the average.',
     questionNext: 'How can an agent use retrieved evidence without treating that evidence as authority?',
     evaluation: 'A useful extension would connect pipeline-level defenses with interfaces that help people inspect attribution and understand when a source has influenced an answer. This is a prospective research direction.',
-    links: [{label:'Read paper',url:'https://dl.acm.org/doi/abs/10.1145/3774904.3792853'},{label:'Results in Table 1',url:'https://arxiv.org/html/2601.10923v2#S5'}],
+    links: [{label:'Read paper',url:'https://dl.acm.org/doi/abs/10.1145/3774904.3792853'},{label:'arXiv preprint',url:'https://arxiv.org/abs/2601.10923'},{label:'Results in Table 1',url:'https://arxiv.org/html/2601.10923v2#S5'}],
     caption: 'Conceptual evaluation pipeline based on the paper; no benchmark results are depicted.',
     source: 'Title, authors, venue, and method: arXiv 2601.10923 and the related ACM DOI.'
   },
   {
-    teaser: {src:'assets/consentdiff-teaser-v2.png',width:1774,height:887,alt:'AI-generated method overview: monthly policy and consent-UI snapshots feed parallel clause alignment and DOM-plus-screenshot classification. Policy claims map to observable UI predicates for weighted alignment comparisons. Mappings shown are illustrative.',caption:'Method overview (AI-generated) · Monthly snapshots, parallel analysis, and claim–UI alignment.'},
+    teaser: {src:'assets/consentdiff-teaser-v2.webp',width:1774,height:887,alt:'AI-generated method overview: monthly policy and consent-UI snapshots feed parallel clause alignment and DOM-plus-screenshot classification. Policy claims map to observable UI predicates for weighted alignment comparisons. Mappings shown are illustrative.',caption:'Method overview (AI-generated) · Monthly snapshots, parallel analysis, and claim–UI alignment.'},
     id: 'consentdiff', number: '06', category: 'HCI · Privacy & user agency', title: 'ConsentDiff at Scale',
     subtitle: 'Connecting what a site promises to what people can do.',
     summary: 'I designed a monthly audit that compares what a site’s privacy policy promises with the choices its consent banner offers.',
@@ -146,22 +147,73 @@ export const projects = [
     evidence: 'I followed 2,400 domains across nine monthly waves. For each snapshot, I compared policy claims with observable choices such as the visibility of rejection and the steps it required.',
     questionNext: 'How can longitudinal audits distinguish a clearer interface from a change that truly improves user agency?',
     evaluation: 'Observable interface alignment provides one form of evidence. Understanding whether people can recognize and exercise their choices also calls for user-centered evaluation. This is a proposed extension of the audit.',
-    links: [{label:'Read paper',url:'https://doi.org/10.1145/3772363.3798570'},{label:'Effect sizes in Section 4.2',url:'https://arxiv.org/html/2512.04316v7#S4.SS2'}],
+    links: [{label:'Read paper',url:'https://doi.org/10.1145/3772363.3798570'},{label:'arXiv preprint',url:'https://arxiv.org/abs/2512.04316'},{label:'Effect sizes in Section 4.2',url:'https://arxiv.org/html/2512.04316v7#S4.SS2'}],
     caption: 'Conceptual audit workflow based on the paper; not a measured time series.',
     source: 'Title, authorship, venue, and method: arXiv 2512.04316 and the related ACM DOI.'
   }
 ];
 
-// Keep the featured work order consistent across the homepage and case navigation.
+// Featured order follows research priority: Parallax, VirT-Lab, EnactiveCanvas,
+// From Prediction to Execution, Hidden-in-Plain-Text, ConsentDiff.
 projects.sort((a,b)=>Number(a.number)-Number(b.number));
 
 export const publications = [
   {title:'Parallax',subtitle:'Addressing Grounding Asymmetry in Human–Agent Collaboration Across Conversation and Applications',authors:'First author · Tony (Haoze) Guo',venue:'In submission to CHI 2027',caseId:'parallax'},
-  {title:'From Prediction to Execution',subtitle:'A Stage-Aware Evaluation of LLM-Assisted Formalization in Predictive HCI',authors:'First author · Tony (Haoze) Guo',venue:'In submission to CHI 2027',caseId:'prediction-to-execution'},
-  {title:'EnactiveCanvas',subtitle:'Spatial–Cognitive Mappings for Ill-Defined Design with AI: A Design Space and Its Instantiation in EnactiveCanvas',authors:'Contribution · System design, frontend & backend',venue:'In submission to CHI 2027',caseId:'enactivecanvas'},
-  {title:'ConsentDiff at Scale',subtitle:'Longitudinal Audits of Web Privacy Policy Changes and UI Frictions',authors:'Sole author · Haoze Guo',venue:'CHI EA 2026',url:'https://doi.org/10.1145/3772363.3798570'},
-  {title:'Hidden-in-Plain-Text',subtitle:'A Benchmark for Social-Web Indirect Prompt Injection in RAG',authors:'Haoze Guo (first author) and Ziqi Wei',venue:'WWW 2026',url:'https://dl.acm.org/doi/abs/10.1145/3774904.3792853'},
   {title:'VIRT-LAB',subtitle:'An AI-Powered System for Flexible, Customizable, and Large-scale Team Simulations',authors:'Mohammed Almutairi, Charles Chiang, Haoze Guo, et al.',venue:'UIST Adjunct 2025',url:'https://doi.org/10.1145/3746058.3758994'},
   {title:'Enabling User-Created Multi-Agent Simulations',subtitle:'Interactive and Customizable 2D Environments to Study Team Dynamics with LLM Agents',authors:'Mohammed Almutairi, Charles Chiang, Haoze Guo, et al.',venue:'NeurIPS SEA Workshop 2025',url:'https://openreview.net/forum?id=BX1BnepTZO'},
-  {title:'Simulating Teams with LLM Agents',subtitle:'Interactive 2D Environments for Studying Human-AI Dynamics',authors:'Mohammed Almutairi, Charles Chiang, Haoze Guo, et al.',venue:'Preprint · In submission',url:'https://arxiv.org/abs/2510.08242'}
+  {title:'Simulating Teams with LLM Agents',subtitle:'Interactive 2D Environments for Studying Human-AI Dynamics',authors:'Mohammed Almutairi, Charles Chiang, Haoze Guo, et al.',venue:'Preprint · In submission',url:'https://arxiv.org/abs/2510.08242'},
+  {title:'EnactiveCanvas',subtitle:'Spatial–Cognitive Mappings for Ill-Defined Design with AI: A Design Space and Its Instantiation in EnactiveCanvas',authors:'Contribution · System design, frontend & backend',venue:'In submission to CHI 2027',caseId:'enactivecanvas'},
+  {title:'From Prediction to Execution',subtitle:'A Stage-Aware Evaluation of LLM-Assisted Formalization in Predictive HCI',authors:'First author · Tony (Haoze) Guo',venue:'In submission to CHI 2027',caseId:'prediction-to-execution'},
+  {title:'Hidden-in-Plain-Text',subtitle:'A Benchmark for Social-Web Indirect Prompt Injection in RAG',authors:'Haoze Guo (first author) and Ziqi Wei',venue:'WWW 2026',url:'https://dl.acm.org/doi/abs/10.1145/3774904.3792853'},
+  {title:'ConsentDiff at Scale',subtitle:'Longitudinal Audits of Web Privacy Policy Changes and UI Frictions',authors:'Sole author · Haoze Guo',venue:'CHI EA 2026',url:'https://doi.org/10.1145/3772363.3798570'}
 ];
+
+
+// BibTeX for published records. ACM entries follow the DOI (Crossref) metadata and
+// arXiv entries follow arXiv's export. Hidden-in-Plain-Text uses its arXiv record
+// because its ACM DOI did not resolve at doi.org on December 1, 2026.
+const bibtex = {
+  'VIRT-LAB': `@inproceedings{almutairi2025virtlab,
+  title     = {VIRT-LAB: An AI-Powered System for Flexible, Customizable, and Large-scale Team Simulations},
+  author    = {Almutairi, Mohammed and Chiang, Charles and Guo, Haoze and Belcher, Matthew and Banerjee, Nandini and Milkowski, Maria and Volkova, Svitlana and Nguyen, Daniel and Weninger, Tim and Yankoski, Michael G and Ford, Trenton W and G{\\'o}mez-Zar{\\'a}, Diego},
+  booktitle = {Adjunct Proceedings of the 38th Annual ACM Symposium on User Interface Software and Technology},
+  series    = {UIST Adjunct '25},
+  publisher = {ACM},
+  year      = {2025},
+  pages     = {1--6},
+  doi       = {10.1145/3746058.3758994}
+}`,
+  'Simulating Teams with LLM Agents': `@misc{almutairi2025simulating,
+  title         = {Simulating Teams with LLM Agents: Interactive 2D Environments for Studying Human-AI Dynamics},
+  author        = {Almutairi, Mohammed and Chiang, Charles and Guo, Haoze and Belcher, Matthew and Banerjee, Nandini and Milkowski, Maria and Volkova, Svitlana and Nguyen, Daniel and Weninger, Tim and Yankoski, Michael and Ford, Trenton W. and Gomez-Zara, Diego},
+  year          = {2025},
+  eprint        = {2510.08242},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.HC},
+  url           = {https://arxiv.org/abs/2510.08242}
+}`,
+  'Hidden-in-Plain-Text': `@misc{guo2026hiddeninplaintext,
+  title         = {Hidden-in-Plain-Text: A Benchmark for Social-Web Indirect Prompt Injection in RAG},
+  author        = {Guo, Haoze and Wei, Ziqi},
+  year          = {2026},
+  eprint        = {2601.10923},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2601.10923}
+}`,
+  'ConsentDiff at Scale': `@inproceedings{guo2026consentdiff,
+  title     = {ConsentDiff at Scale: Longitudinal Audits of Web Privacy Policy Changes and UI Frictions},
+  author    = {Guo, Haoze},
+  booktitle = {Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems},
+  series    = {CHI EA '26},
+  publisher = {ACM},
+  year      = {2026},
+  pages     = {1--5},
+  doi       = {10.1145/3772363.3798570}
+}`
+};
+const projectOf = {'VIRT-LAB':'virt-lab','Enabling User-Created Multi-Agent Simulations':'virt-lab','Simulating Teams with LLM Agents':'virt-lab','Hidden-in-Plain-Text':'hidden-in-plain-text','ConsentDiff at Scale':'consentdiff'};
+for (const publication of publications) {
+  publication.project = publication.caseId || projectOf[publication.title];
+  if (bibtex[publication.title]) publication.bibtex = bibtex[publication.title];
+}
