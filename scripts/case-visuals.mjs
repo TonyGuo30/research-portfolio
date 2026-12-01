@@ -130,5 +130,20 @@ export function evidenceVisual(p){
 // Silent looping excerpt. Without JavaScript it is an ordinary video with controls;
 // teaser.js removes the controls, plays it only while visible, and adds a pause button.
 export function demoLoopVideo(loop, label='System demo · silent loop') {
-  return `<div class="teaser-frame"><video class="teaser-video" muted loop playsinline controls preload="none" poster="${loop.poster}" width="${loop.width}" height="${loop.height}" aria-label="${loop.label}"><source src="${loop.src}" type="video/mp4"></video><span class="teaser-label" aria-hidden="true">${label}</span><button type="button" class="teaser-toggle" hidden>Pause</button></div>`;
+  return `<div class="teaser-frame" style="aspect-ratio:${loop.width}/${loop.height}"><video class="teaser-video" muted loop playsinline controls preload="none" poster="${loop.poster}" width="${loop.width}" height="${loop.height}" aria-label="${loop.label}"><source src="${loop.src}" type="video/mp4"></video><span class="teaser-label" aria-hidden="true">${label}</span><button type="button" class="teaser-toggle" hidden>Pause</button></div>`;
+}
+
+// Full demo for projects without a step-by-step walkthrough; Parallax embeds its
+// full demo at the end of its walkthrough instead.
+export function demoVideoSection(p) {
+  const video = p.demoVideo;
+  if (!video) return '';
+  return `<section id="demo-video" class="demo-video demo-video-standalone" aria-labelledby="demo-video-title">
+    <p class="eyebrow">System demo</p>
+    <h3 id="demo-video-title">${video.title}</h3>
+    <video controls playsinline preload="none" poster="${video.poster}" width="${video.width}" height="${video.height}" style="aspect-ratio:${video.width}/${video.height}" aria-labelledby="demo-video-title">
+      <source src="${video.src}" type="video/mp4">
+      <a href="${video.src}">Open the demo video</a>
+    </video>
+  </section>`;
 }

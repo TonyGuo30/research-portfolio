@@ -33,8 +33,8 @@ export const projects = [
     id: 'parallax', number: '01', category: 'Human–AI collaboration', title: 'Parallax',
     subtitle: 'Keeping people and agents on the same page.',
     summary: 'I designed how Parallax uses a researcher’s PDF annotations and graph selections to inform the agent’s next response.',
-    meta: 'First author · In submission to CHI 2027', role: 'First author · User research and system design',
-    advisor: 'Dr. Yifang Wang', period: 'Jan–Sep 2026', status: 'In submission to CHI 2027',
+    meta: 'First author · In R&R to CHI 2027', role: 'First author · User research and system design',
+    advisor: 'Dr. Yifang Wang', period: 'Jan–Sep 2026', status: 'In R&R to CHI 2027',
     question: 'How can an agent stay grounded when the work moves beyond the chat?',
     context: 'People work across conversations, documents, and interactive applications. The agent may see the conversation while missing what changed in the workspace. Parallax addresses this grounding asymmetry by connecting task state with application-side evidence.',
     contribution: 'I conducted formative user research and translated findings on context loss, workflow continuity, provenance, and user control into design requirements. I designed and implemented task-state tracking, semantic read-back, and selective grounding mechanisms, alongside the interface and backend infrastructure.',
@@ -57,7 +57,7 @@ export const projects = [
       {id:'grounding-comparison',number:2,section:'method',title:'Beyond the conversation',src:'assets/parallax-grounding-comparison.webp',width:1732,height:689,alt:'Parallax Figure 2 compares conversational grounding through chat history with shared-workspace grounding through interactions, artifacts, and chat history.',caption:'Shared-workspace grounding includes interactions and artifacts alongside conversation history.',source:'Supplied Parallax manuscript · Figure 2 · p. 8'},
       {id:'research-workflows',number:3,section:'method',title:'Two workflows, one grounding loop',src:'assets/parallax-research-workflows.webp',width:1796,height:1188,alt:'Parallax Figure 3 shows the shared routing, work, read-back, and grounding workflow, followed by literature synthesis with a browser and PDF reader and network analysis with Gephi.',caption:'Literature synthesis and network analysis connect situated work to traceable, task-relevant evidence.',source:'Supplied Parallax manuscript · Figure 3 · p. 13'}
     ],
-    source: 'Source: Parallax: Addressing Grounding Asymmetry in Human–Agent Collaboration Across Conversation and Applications, supplied manuscript, Figure 1 and Sections 3–8. Individual contribution follows the supplied CV; CHI 2027 submission status confirmed by Tony; study findings are team-level results.'
+    source: 'Source: Parallax: Addressing Grounding Asymmetry in Human–Agent Collaboration Across Conversation and Applications, supplied manuscript, Figure 1 and Sections 3–8. Individual contribution follows the supplied CV; CHI 2027 revise-and-resubmit (R&R) status confirmed by Tony; study findings are team-level results.'
   },
   {
     id: 'enactivecanvas', number: '03', category: 'Human–AI interaction · Creativity support', title: 'EnactiveCanvas',
@@ -80,6 +80,8 @@ export const projects = [
     links:[{label:'Explore the system figure',url:'assets/enactivecanvas-overview.webp'}],
     image:{src:'assets/enactivecanvas-overview.webp',width:3877,height:2254,alt:'EnactiveCanvas Figure 1 showing the actual canvas interface, spatial idea variation, layered thinking pathways, and the human–AI context panel.'},
     caption:'Figure 1. A designer selects notes on the canvas. Their content becomes part of the next AI request, and the context panel shows the material in scope.',
+    demoLoop: {src:'assets/enactivecanvas-teaser.mp4',poster:'assets/enactivecanvas-teaser-poster.jpg',width:1280,height:602,label:'Silent 28-second excerpt from the EnactiveCanvas system demo: the canvas in use, with title cards for idea variation, divergence and convergence, intent, composed context, sub-canvases, and viewport-based context.',caption:'28-second silent excerpt from the system demo: the canvas in use, with each spatial interaction it introduces.',full:'work/enactivecanvas/#demo-video',fullLabel:'Watch the full 2-minute demo'},
+    demoVideo: {src:'assets/enactivecanvas-demo.mp4',poster:'assets/enactivecanvas-video-poster.jpg',width:1920,height:904,title:'Full EnactiveCanvas demo'},
     figures: [
       {id:'design-space',number:2,section:'method',title:'Mapping thought to space',src:'assets/enactivecanvas-design-space.webp',width:1786,height:776,alt:'EnactiveCanvas Figure 2 maps ten spatial properties, including scale, boundary, distance, and orientation, to cognitive dimensions such as granularity, problem scope, semantic relatedness, and perspective.',caption:'The paper’s design space connects spatial properties to shifts in design cognition.',source:'Supplied EnactiveCanvas manuscript · Figure 2 · p. 6'},
       {id:'interaction-features',number:3,section:'method',title:'A vocabulary of spatial actions',src:'assets/enactivecanvas-interactions.webp',width:1796,height:1242,alt:'EnactiveCanvas Figure 3 illustrates ten interaction features: intent, viewport context, follow-up questions, directional idea variation, divergence, convergence, merging, reflection, sub-canvases, and layers with ratings and connections.',caption:'Ten interaction features support context control, idea generation, reflection, and organization.',source:'Supplied EnactiveCanvas manuscript · Figure 3 · p. 9'},
@@ -158,7 +160,7 @@ export const projects = [
 projects.sort((a,b)=>Number(a.number)-Number(b.number));
 
 export const publications = [
-  {title:'Parallax',subtitle:'Addressing Grounding Asymmetry in Human–Agent Collaboration Across Conversation and Applications',authors:'First author · Tony (Haoze) Guo',venue:'In submission to CHI 2027',caseId:'parallax'},
+  {title:'Parallax',subtitle:'Addressing Grounding Asymmetry in Human–Agent Collaboration Across Conversation and Applications',authors:'First author · Tony (Haoze) Guo',venue:'In R&R to CHI 2027',caseId:'parallax'},
   {title:'VIRT-LAB',subtitle:'An AI-Powered System for Flexible, Customizable, and Large-scale Team Simulations',authors:'Mohammed Almutairi, Charles Chiang, Haoze Guo, et al.',venue:'UIST Adjunct 2025',url:'https://doi.org/10.1145/3746058.3758994'},
   {title:'Enabling User-Created Multi-Agent Simulations',subtitle:'Interactive and Customizable 2D Environments to Study Team Dynamics with LLM Agents',authors:'Mohammed Almutairi, Charles Chiang, Haoze Guo, et al.',venue:'NeurIPS SEA Workshop 2025',url:'https://openreview.net/forum?id=BX1BnepTZO'},
   {title:'Simulating Teams with LLM Agents',subtitle:'Interactive 2D Environments for Studying Human-AI Dynamics',authors:'Mohammed Almutairi, Charles Chiang, Haoze Guo, et al.',venue:'Preprint · In submission',url:'https://arxiv.org/abs/2510.08242'},

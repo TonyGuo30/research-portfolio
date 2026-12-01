@@ -70,6 +70,9 @@ for (const [name, html] of pages) {
 }
 const parallaxPage = pages.find(([name]) => name.startsWith('work/parallax/'))[1];
 for (const html of [home, parallaxPage]) assert.ok(html.includes('assets/parallax-teaser.mp4') && html.includes('class="teaser-toggle"'), 'Missing Parallax demo loop');
+const canvasPage = pages.find(([name]) => name.startsWith('work/enactivecanvas/'))[1];
+for (const html of [home, canvasPage]) assert.ok(html.includes('assets/enactivecanvas-teaser.mp4'), 'Missing EnactiveCanvas demo loop');
+assert.ok(canvasPage.includes('id="demo-video"') && canvasPage.includes('assets/enactivecanvas-demo.mp4'), 'Missing full EnactiveCanvas demo');
 for (const publication of publications.filter(p => p.bibtex)) {
   const key = publication.bibtex.match(/^@\w+\{([^,]+),/)[1];
   assert.ok(home.includes(key), `Missing citation on homepage: ${key}`);
@@ -77,4 +80,4 @@ for (const publication of publications.filter(p => p.bibtex)) {
   assert.ok(casePage.includes(key), `Missing citation on case study: ${key}`);
 }
 assert.ok(home.includes('class="hero-agenda"'), 'Missing research agenda');
-console.log('Verified local files, link previews, the Parallax demo loop, citations, and the research agenda.');
+console.log('Verified local files, link previews, demo loops and full demos, citations, and the research agenda.');

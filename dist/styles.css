@@ -551,3 +551,6 @@ html:not(.js-ready) .teaser-label{display:none}
   .case-teaser{grid-template-columns:1fr;gap:12px}
   .publication .cite-block{margin-left:0}
 }
+.folio-teaser .teaser-frame{aspect-ratio:auto!important}
+.demo-video-standalone{max-width:1100px;margin:24px auto 48px}
+.demo-video-standalone .eyebrow{margin-bottom:8px}

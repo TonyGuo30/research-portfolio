@@ -1,6 +1,6 @@
 import { projects, publications } from '../dist/content.js';
 import { briefs } from './case-briefs.mjs';
-import { artifactViewer, demoLoopVideo, demoWalkthrough, evidenceVisual, manuscriptGallery } from './case-visuals.mjs';
+import { artifactViewer, demoLoopVideo, demoVideoSection, demoWalkthrough, evidenceVisual, manuscriptGallery } from './case-visuals.mjs';
 
 const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let citeCount = 0;
@@ -89,6 +89,7 @@ export function caseStudy(p) {
     <section class="case-next-question" id="case-next"><p class="eyebrow">Next question</p><h2>${p.questionNext}</h2><p class="study-prose">${p.evaluation}</p></section>
     ${(()=>{ const cites=publications.filter(pub=>pub.project===p.id && pub.bibtex); return `<details class="case-detail source-detail"><summary>Sources & attribution${cites.length?' · Cite':''}</summary><p class="source-note">${p.source}</p>${cites.map(citeBlock).join('')}</details>`; })()}
     ${demoWalkthrough(p)}
+    ${demoVideoSection(p)}
     <nav class="case-navigation" aria-label="Case study navigation"><a class="text-link" href="#project-${p.id}">← Back to selected work</a><a class="next-project-link" href="work/${next.id}/"><img src="${preview.src}" alt="" width="${preview.width}" height="${preview.height}" loading="lazy"><span class="related-copy"><span class="eyebrow">Related work</span><strong>${next.title}</strong><span class="next-project-subtitle">${connection}</span></span><span class="next-project-arrow" aria-hidden="true">↗</span></a></nav>
   </article>`.replace(/^[ \t]+$/gm, '');
 }
