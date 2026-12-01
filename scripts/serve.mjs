@@ -9,21 +9,19 @@ async function serveVideo(req, res, file) {
   const {size} = await stat(file);
   const headers = {'Content-Type':'video/mp4', 'Accept-Ranges':'bytes'};
   let start = 0, end = size - 1;
-  if (req.headers.range) {
-    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
-    if (range && (range[1] || range[2])) {
-      start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
-      end = range[1] && range[2] ? Math.min(end, Number(range[2])) : end;
-    } else {
-      start = size;
-    }
+  // Unsupported forms such as multiple ranges are ignored and the full file is sent.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  const partial = Boolean(range && (range[1] || range[2]));
+  if (partial) {
+    start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    end = range[1] && range[2] ? Math.min(end, Number(range[2])) : end;
     if (start > end) {
       res.writeHead(416, {...headers, 'Content-Range':`bytes */${size}`}).end();
       return;
     }
     headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
   }
-  res.writeHead(req.headers.range ? 206 : 200, {...headers, 'Content-Length':end-start+1});
+  res.writeHead(partial ? 206 : 200, {...headers, 'Content-Length':end-start+1});
   if (req.method === 'HEAD') { res.end(); return; }
   const stream = createReadStream(file,{start,end});
   stream.on('error', error => res.destroy(error));
@@ -36,7 +34,15 @@ createServer(async (req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     let file = resolve(root, '.' + pathname);
     if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
-    if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
+    if ((await stat(file)).isDirectory()) {
+      // Match static hosts: relative paths and <base> need the trailing slash.
+      if (!pathname.endsWith('/')) {
+        const url = new URL(req.url, 'http://localhost');
+        res.writeHead(301, { Location: url.pathname + '/' + url.search }).end();
+        return;
+      }
+      file = resolve(file, 'index.html');
+    }
     if (extname(file)==='.mp4') { await serveVideo(req,res,file); return; }
     const body = await readFile(file);
     res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });

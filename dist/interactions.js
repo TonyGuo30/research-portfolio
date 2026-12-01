@@ -43,12 +43,22 @@ export function refreshReading() {
     const links = [...document.querySelectorAll('.case-toc a')];
     if (!links.length) return;
     let active = links[0];
-    const threshold = document.querySelector('.case-toc').getBoundingClientRect().bottom + 80;
+    // Measure from where the sticky table of contents rests once stuck, not from
+    // its lower position near the top of the page.
+    const toc = document.querySelector('.case-toc');
+    const stuckBottom = (parseFloat(getComputedStyle(toc).top) || 0) + toc.offsetHeight;
+    const threshold = Math.min(toc.getBoundingClientRect().bottom, stuckBottom) + 80;
+    // A chapter link scrolls its section to scroll-padding + scroll-margin, which
+    // can sit below the threshold, and at the end of the page the final chapters
+    // may never reach it. Count either case as reaching the section.
+    const atEnd = max > 0 && scrollY >= max - 2;
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     for (const link of links) {
       const section = document.getElementById(link.dataset.section);
       if (!section) continue;
       const top = section.getBoundingClientRect().top;
-      if (top <= threshold) active = link;
+      const landing = padding + (parseFloat(getComputedStyle(section).scrollMarginTop) || 0) + 2;
+      if (top <= Math.max(threshold, landing) || (atEnd && top < innerHeight)) active = link;
     }
     links.forEach(link => {
       if (link === active) link.setAttribute('aria-current', 'location');
