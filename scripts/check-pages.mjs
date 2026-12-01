@@ -70,6 +70,11 @@ for (const [name, html] of pages) {
 }
 const parallaxPage = pages.find(([name]) => name.startsWith('work/parallax/'))[1];
 for (const html of [home, parallaxPage]) assert.ok(html.includes('assets/parallax-teaser.mp4') && html.includes('class="teaser-toggle"'), 'Missing Parallax demo loop');
+for (const id of ['enactivecanvas', 'virt-lab']) {
+  const casePage = pages.find(([name]) => name.startsWith(`work/${id}/`))[1];
+  for (const html of [home, casePage]) assert.ok(html.includes(`assets/${id}-teaser.mp4`), `Missing ${id} demo loop`);
+  assert.ok(casePage.includes('id="demo-video"') && casePage.includes(`assets/${id}-demo.mp4`), `Missing full ${id} demo`);
+}
 const canvasPage = pages.find(([name]) => name.startsWith('work/enactivecanvas/'))[1];
 for (const html of [home, canvasPage]) assert.ok(html.includes('assets/enactivecanvas-teaser.mp4'), 'Missing EnactiveCanvas demo loop');
 assert.ok(canvasPage.includes('id="demo-video"') && canvasPage.includes('assets/enactivecanvas-demo.mp4'), 'Missing full EnactiveCanvas demo');

@@ -109,6 +109,8 @@ export const projects = [
     links: [{label:'UIST paper',url:'https://doi.org/10.1145/3746058.3758994'},{label:'Scaling study and discussion',url:'https://arxiv.org/html/2510.08242v1#S6.SS1'},{label:'SEA workshop paper',url:'https://openreview.net/forum?id=BX1BnepTZO'}],
     image:{src:'assets/virt-lab-overview.webp',width:2066,height:940,alt:'VirT-Lab Figure 1: natural-language scenario initialization, agents and entities in a 2D environment, a simulation manager coordinating decisions and updates, and team and agent performance outputs.'},
     caption: 'Figure 1 from the extended preprint · scenario setup, agent–environment interaction, and simulation outcomes.',
+    demoLoop: {src:'assets/virt-lab-teaser.mp4',poster:'assets/virt-lab-teaser-poster.jpg',width:1280,height:720,label:'Silent 32-second excerpt from the VirT-Lab system demo: creating a scenario, configuring the environment and agent personalities, running the 2D simulation, interviewing an agent, and reviewing the data report.',caption:'32-second silent excerpt from the system demo: scenario and agent setup, the running 2D simulation, an agent interview, and the data report.',full:'work/virt-lab/#demo-video',fullLabel:'Watch the full 4-minute demo'},
+    demoVideo: {src:'assets/virt-lab-demo.mp4',poster:'assets/virt-lab-video-poster.jpg',width:1920,height:1080,title:'Full VirT-Lab demo'},
     source: 'Individual contribution: supplied CV. System and evaluation scope: UIST paper and extended preprint. Teaser figure: Simulating Teams with LLM Agents: Interactive 2D Environments for Studying Human–AI Dynamics, supplied arXiv:2510.08242v1, Figure 1.'
   },
   {
@@ -128,7 +130,7 @@ export const projects = [
     evidence: 'Table 1 reports the percentage of queries for which the model followed an embedded instruction. Each content type receives equal weight in the average.',
     questionNext: 'How can an agent use retrieved evidence without treating that evidence as authority?',
     evaluation: 'A useful extension would connect pipeline-level defenses with interfaces that help people inspect attribution and understand when a source has influenced an answer. This is a prospective research direction.',
-    links: [{label:'Read paper',url:'https://dl.acm.org/doi/abs/10.1145/3774904.3792853'},{label:'arXiv preprint',url:'https://arxiv.org/abs/2601.10923'},{label:'Results in Table 1',url:'https://arxiv.org/html/2601.10923v2#S5'}],
+    links: [{label:'Read paper',url:'https://dl.acm.org/doi/abs/10.1145/3774904.3792853'},{label:'Results in Table 1',url:'https://arxiv.org/html/2601.10923v2#S5'}],
     caption: 'Conceptual evaluation pipeline based on the paper; no benchmark results are depicted.',
     source: 'Title, authors, venue, and method: arXiv 2601.10923 and the related ACM DOI.'
   },

@@ -34,6 +34,7 @@ npm run check
 - `dist/assets/*.webp`: manuscript figures at full resolution (WebP, quality 90).
 - `dist/assets/parallax-teaser.mp4`: a 30-second silent excerpt of `parallax-demo.mp4` (Grounding Loop at 2.5×, then a PDF highlight and the agent's reply at 3×).
 - `dist/assets/enactivecanvas-demo.mp4`: the full EnactiveCanvas system demo (1080p, with audio, letterbox removed); `enactivecanvas-teaser.mp4` is its 28-second silent excerpt, with interface footage at 3–4× and feature title cards at 1.25–2×.
+- `dist/assets/virt-lab-demo.mp4`: the full VirT-Lab system demo (1080p, with audio); `virt-lab-teaser.mp4` is its 32-second silent excerpt of the workflow at 4–5×.
 - `dist/assets/og/*.jpg`: 1200 × 630 link-preview images made from each project's figure.
 
 The deliverable is the website. The CV download remains available. Local working notes, preview screenshots, and historical portfolio PDF exports are excluded from this repository.
@@ -62,4 +63,4 @@ Use the homepage research map or topic filters to explore related projects. Pape
 
 Case studies start with a concise reading layer. Native disclosures expose methods, study details, results tables, and source notes; all source-backed narratives remain in the HTML. The optional “Show all details” control expands the full record. The figure viewer uses a neutral white and gray surface.
 
-The homepage opens with a three-part research agenda linked to its projects. The folio previews the four lead projects; Parallax and EnactiveCanvas show their silent demo loops, the others show their original figures. Gallery remains the default and works without JavaScript; Index offers a compact six-project list with synchronized topic filters and inline previews on mobile. Find work (Cmd/Ctrl+K) searches project titles, topics, research questions, and contributions locally. Escape restores focus. All enhancements respect reduced-motion preferences. No System sketches are included.
+The homepage opens with a three-part research agenda linked to its projects. The folio previews the four lead projects; Parallax, VirT-Lab, and EnactiveCanvas show their silent demo loops; From Prediction to Execution shows its original figure. Gallery remains the default and works without JavaScript; Index offers a compact six-project list with synchronized topic filters and inline previews on mobile. Find work (Cmd/Ctrl+K) searches project titles, topics, research questions, and contributions locally. Escape restores focus. All enhancements respect reduced-motion preferences. No System sketches are included.
