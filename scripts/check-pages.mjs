@@ -90,7 +90,18 @@ for (const publication of publications.filter(p => p.bibtex)) {
 assert.ok(home.includes('class="hero-agenda"'), 'Missing research agenda');
 console.log('Verified local files, link previews, demo loops and full demos, citations, and the research agenda.');
 
-// Who the portfolio belongs to appears before the headline.
-assert.ok(home.indexOf('class="hero-kicker"') > -1 && home.indexOf('class="hero-kicker"') < home.indexOf('id="hero-title"'), 'Name and affiliation must precede the headline');
-assert.ok(!home.includes('class="hero-author"'), 'Name should appear once in the hero');
-console.log('Verified the name and affiliation lead the hero.');
+// Every page names who the portfolio belongs to, in the header, once.
+for (const [name, html] of pages) {
+  const header = html.slice(html.indexOf('<header class="site-header'), html.indexOf('</header>'));
+  assert.ok(header.includes('Tony (Haoze) Guo') && header.includes('University of Wisconsin–Madison'), `Header must name the author and university: ${name}`);
+}
+assert.ok(!home.includes('class="hero-kicker"') && !home.includes('class="hero-author"'), 'Name should not repeat in the hero');
+console.log('Verified the header names the author and university on every page.');
+
+// Ablation values stay in the HTML without JavaScript.
+for (const project of projects.filter(p => p.ablation)) {
+  const page = pages.find(([name]) => name === `work/${project.id}/index.html`)[1];
+  for (const [condition, rescued, steps] of project.ablation.rows) assert.ok(page.includes(condition) && page.includes(`<strong>${rescued}</strong>`) && page.includes(steps), `Missing ablation row: ${condition}`);
+  for (const table of project.tables || []) for (const row of table.rows) assert.ok(page.includes(row[row.length - 1]), `Missing table value: ${row[0]}`);
+}
+console.log('Verified ablation and full-table values.');

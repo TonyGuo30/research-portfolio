@@ -31,10 +31,9 @@ function projectMetadata(p) {
   return `<dl class="case-metadata">${fields.map(f=>`<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}</dl>`;
 }
 
-function resultTable(p) {
-  if (!p.results) return '';
-  const r=p.results;
-  return `<section class="results-section" aria-labelledby="results-title"><p class="eyebrow">A closer look at the evidence</p><h2 id="results-title">${r.title}</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Formalization results table"><table><caption>${r.caption}</caption><thead><tr>${r.columns.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${r.rows.map(row=>`<tr><th scope="row">${row[0]}</th>${row.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="results-note">${r.note}</p></section>`;
+function resultTable(r) {
+  if (!r) return '';
+  return `<section class="results-section" aria-labelledby="results-title"><p class="eyebrow">A closer look at the evidence</p><h2 id="results-title">${r.title}</h2><div class="table-scroll" tabindex="0" role="region" aria-label="${r.caption}"><table><caption>${r.caption}</caption><thead><tr>${r.columns.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${r.rows.map(row=>`<tr><th scope="row">${row[0]}</th>${row.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="results-note">${r.note}</p></section>`;
 }
 
 function projectRow(p) {
@@ -73,7 +72,8 @@ export function caseStudy(p) {
       ${p.evidenceDetail?`<p class="study-prose">${p.evidenceDetail}</p>`:''}
       <p class="evidence-caveat">${brief.caveat}</p>
       ${manuscriptGallery(p,'evidence')}
-      ${p.results?`<details class="case-detail study-detail"><summary>Full results table and prediction errors</summary>${resultTable(p)}</details>`:''}
+      ${p.results?`<details class="case-detail study-detail"><summary>Full results table and prediction errors</summary>${resultTable(p.results)}</details>`:''}
+      ${(p.tables||[]).map(table=>`<details class="case-detail study-detail"><summary>${table.label}</summary>${resultTable(table)}</details>`).join('')}
     </section>
     <section class="case-chapter" id="case-contribution">
       <div class="chapter-heading"><p class="eyebrow">Research question &amp; method</p><h2>${p.question}</h2></div>

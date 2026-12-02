@@ -1,7 +1,7 @@
 export function manuscriptGallery(p, section) {
   const figures=(p.figures || []).filter(figure=>figure.section===section);
   if(!figures.length) return '';
-  return `<section class="manuscript-gallery" aria-label="${section==='method'?'Method figures':'Study artifacts'} from the paper"><div class="manuscript-gallery-heading"><h3>${section==='method'?'From the manuscript':'Canvases from the study'}</h3><span>Original figures · Click to inspect</span></div><div class="manuscript-grid">${figures.map(figure=>`<figure class="manuscript-figure" id="figure-${figure.id}"><a class="paper-figure-link manuscript-image" data-project="${p.id}" data-figure="${figure.id}" href="${figure.src}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.title} Figure ${figure.number}: ${figure.title}"><img src="${figure.src}" width="${figure.width}" height="${figure.height}" alt="${figure.alt}" loading="lazy" decoding="async"><span class="figure-zoom">Expand figure ↗</span></a><figcaption><span class="manuscript-source">${figure.source}</span><h4>${figure.title}</h4><p>${figure.caption}</p></figcaption></figure>`).join('')}</div></section>`;
+  return `<section class="manuscript-gallery" aria-label="${section==='method'?'Method figures':'Study artifacts'} from the paper"><div class="manuscript-gallery-heading"><h3>${section==='method'?'From the manuscript':(p.evidenceGalleryTitle||'From the study')}</h3><span>Original figures · Click to inspect</span></div><div class="manuscript-grid">${figures.map(figure=>`<figure class="manuscript-figure" id="figure-${figure.id}"><a class="paper-figure-link manuscript-image" data-project="${p.id}" data-figure="${figure.id}" href="${figure.src}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.title} Figure ${figure.number}: ${figure.title}"><img src="${figure.src}" width="${figure.width}" height="${figure.height}" alt="${figure.alt}" loading="lazy" decoding="async"><span class="figure-zoom">Expand figure ↗</span></a><figcaption><span class="manuscript-source">${figure.source}</span><h4>${figure.title}</h4><p>${figure.caption}</p></figcaption></figure>`).join('')}</div></section>`;
 }
 // Figure 1 (or the conceptual teaser), shown whole; clicking it opens the figure viewer.
 export function leadFigure(p) {
@@ -12,6 +12,15 @@ export function leadFigure(p) {
 const bar=(label,value,suffix='%')=>`<div class="data-bar"><span>${label}</span><div class="bar-track" aria-hidden="true"><i style="--value:${value}%"></i></div><strong>${Number(value).toFixed(suffix ? 1 : 2)}${suffix}</strong></div>`;
 export function evidenceVisual(p){
   if(p.id==='parallax') return `<section class="evidence-explorer" aria-labelledby="chart-title"><div class="chart-heading"><div><h3 id="chart-title">Perceived usability</h3><p>Mean System Usability Scale score · 0–100</p></div></div><div class="chart-panels">${[['literature','Literature Synthesis · 8 researchers',74.38,59.38],['network','Network Analysis · 4 researchers',86.88,47.50]].map(([id,label,a,b])=>`<div class="chart-panel" data-chart-panel="${id}"><p class="chart-context">${label}</p>${bar('Parallax',a,'')}${bar('CLI baseline',b,'')}<div class="chart-axis"><span>0</span><span>50</span><span>100</span></div></div>`).join('')}</div><p class="chart-note">Each researcher used both Parallax and the command-line baseline with the same model and tools.</p></section>`;
+  if (p.ablation) {
+    const {caption, rows, note} = p.ablation;
+    return `<figure class="ablation-plate"><table class="paired-metrics ablation-metrics"><caption>${caption}</caption>
+      <thead><tr><th scope="col">Condition</th><th scope="col">Victims rescued (of 35)</th><th scope="col">Steps</th></tr></thead>
+      <tbody>${rows.map(([condition, rescued, steps])=>{
+        const mine = condition === 'No event scheduling manager';
+        return `<tr${mine?' class="is-mine"':''}><th scope="row">${condition}${mine?'<small>Component I implemented</small>':''}</th><td><strong>${rescued}</strong><span aria-hidden="true"><i style="width:${(rescued/35*100).toFixed(1)}%"></i></span></td><td class="steps">${steps}</td></tr>`;
+      }).join('')}</tbody></table><figcaption class="chart-note">${note}</figcaption></figure>`;
+  }
   if (p.results) {
     return `<table class="paired-metrics"><caption>Share of the 300 formalization conditions · Manuscript Table 3</caption>
       <thead><tr><th scope="col">Model</th><th scope="col">Correct family</th><th scope="col">Runnable specification</th></tr></thead>
