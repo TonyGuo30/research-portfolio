@@ -3,6 +3,11 @@ import { briefs } from './case-briefs.mjs';
 import { demoLoopVideo, demoVideoSection, evidenceVisual, leadFigure, manuscriptGallery } from './case-visuals.mjs';
 
 const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+// Collapsed sections read as labeled cards: what kind of material, its title, a
+// one-line preview, and a visible Show/Hide control. Native <details> keeps them
+// keyboard-operable and readable without JavaScript.
+const fold = ({cls='', kind, title, meta, body}) => `<details class="case-detail fold ${cls}"><summary><span class="fold-text"><span class="fold-kind">${kind}</span><span class="fold-title">${title}</span>${meta?`<span class="fold-meta">${meta}</span>`:''}</span><span class="fold-toggle" aria-hidden="true"><span class="fold-label"></span><span class="fold-icon"></span></span></summary><div class="fold-body">${body}</div></details>`;
+const tableMeta = table => `${table.rows.length} rows · ${table.columns.length - 1} measures`;
 let citeCount = 0;
 const citeBlock = publication => {
   const id = `cite-${++citeCount}`;
@@ -72,24 +77,22 @@ export function caseStudy(p) {
       ${p.evidenceDetail?`<p class="study-prose">${p.evidenceDetail}</p>`:''}
       <p class="evidence-caveat">${brief.caveat}</p>
       ${manuscriptGallery(p,'evidence')}
-      ${p.results?`<details class="case-detail study-detail"><summary>Full results table and prediction errors</summary>${resultTable(p.results)}</details>`:''}
-      ${(p.tables||[]).map(table=>`<details class="case-detail study-detail"><summary>${table.label}</summary>${resultTable(table)}</details>`).join('')}
+      ${p.results?fold({cls:'study-detail', kind:'Data', title:'Full results table and prediction errors', meta:tableMeta(p.results), body:resultTable(p.results)}):''}
+      ${(p.tables||[]).map(table=>fold({cls:'study-detail', kind:'Data', title:table.label, meta:tableMeta(table), body:resultTable(table)})).join('')}
     </section>
     <section class="case-chapter" id="case-contribution">
       <div class="chapter-heading"><p class="eyebrow">Research question &amp; method</p><h2>${p.question}</h2></div>
       <p class="study-prose">${p.contribution}</p>
       ${p.teaser ? leadFigure(p) : ''}
       ${manuscriptGallery(p,'method')}
-      <details class="case-detail method-notes"><summary>${brief.methodLabel}</summary>
-        <div class="detail-body"><p>${p.context}</p><ol>${p.methods.map(([title,description])=>`<li><strong>${title}</strong><p>${description}</p></li>`).join('')}</ol></div>
-      </details>
+      ${fold({cls:'method-notes', kind:'Method', title:brief.methodLabel, meta:`Study context and ${p.methods.length} steps`, body:`<div class="detail-body"><p>${p.context}</p><ol>${p.methods.map(([title,description])=>`<li><strong>${title}</strong><p>${description}</p></li>`).join('')}</ol></div>`})}
     </section>
     <section class="case-next-question" id="case-next"><p class="eyebrow">Next question</p><h2>${p.questionNext}</h2><p class="study-prose">${p.evaluation}</p></section>
     ${demoVideoSection(p)}
     ${(()=>{
       const links=p.links.filter(l=>!l.url.startsWith('assets/'));
       const cites=publications.filter(pub=>pub.project===p.id && pub.bibtex);
-      return `<section class="case-sources" id="case-sources" aria-labelledby="sources-title"><h2 id="sources-title" class="eyebrow">Paper &amp; sources</h2>${links.length?`<div class="evidence-links">${links.map(l=>external(l.url,l.label)).join('')}</div>`:''}<p class="source-note">${p.source}</p>${cites.length?`<details class="case-detail cite-detail"><summary>Cite · BibTeX</summary>${cites.map(citeBlock).join('')}</details>`:''}</section>`;
+      return `<section class="case-sources" id="case-sources" aria-labelledby="sources-title"><h2 id="sources-title" class="eyebrow">Paper &amp; sources</h2>${links.length?`<div class="evidence-links">${links.map(l=>external(l.url,l.label)).join('')}</div>`:''}<p class="source-note">${p.source}</p>${cites.length?fold({cls:'cite-detail', kind:'Cite', title:'BibTeX', meta:`${cites.length} record${cites.length===1?'':'s'} to copy`, body:cites.map(citeBlock).join('')}):''}</section>`;
     })()}
     <nav class="case-navigation" aria-label="Related work"><a class="next-project-link" href="work/${next.id}/"><img src="${preview.src}" alt="" width="${preview.width}" height="${preview.height}" loading="lazy"><span class="related-copy"><span class="eyebrow">Related work</span><strong>${next.title}</strong><span class="next-project-subtitle">${connection}</span></span><span class="next-project-arrow" aria-hidden="true">↗</span></a></nav>
   </article>`.replace(/^[ \t]+$/gm, '');
