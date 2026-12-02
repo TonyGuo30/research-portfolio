@@ -6,7 +6,7 @@ import { briefs } from './case-briefs.mjs';
 // Verify the HTTP documents contain the research before any browser JS runs.
 const root = new URL('../dist/', import.meta.url);
 const home = await readFile(new URL('index.html', root), 'utf8');
-assert.equal((home.match(/class="project-row"/g) || []).length, projects.length);
+assert.equal((home.match(/class="project-row(?: is-compact)?"/g) || []).length, projects.length);
 for (const project of projects) {
   assert.ok(home.includes(`href="work/${project.id}/"`), `Missing link: ${project.id}`);
   const page = await readFile(new URL(`work/${project.id}/index.html`, root), 'utf8');
@@ -49,7 +49,7 @@ for (const gone of ['id="research-lens"', 'id="work-index"', 'data-filter=', 'se
   assert.ok(!home.includes(gone), `Removed homepage element returned: ${gone}`);
 }
 for (const project of projects) {
-  const row = home.match(new RegExp(`<article class="project-row" id="project-${project.id}">[\\s\\S]*?</article>`))[0];
+  const row = home.match(new RegExp(`<article class="project-row[^"]*" id="project-${project.id}">[\\s\\S]*?</article>`))[0];
   assert.equal((row.match(/<a /g) || []).length, 1, `Gallery card should have one link: ${project.id}`);
 }
 console.log('Verified lead figures, chart values, one sources block per case study, and a single-link gallery.');
@@ -105,3 +105,11 @@ for (const project of projects.filter(p => p.ablation)) {
   for (const table of project.tables || []) for (const row of table.rows) assert.ok(page.includes(row[row.length - 1]), `Missing table value: ${row[0]}`);
 }
 console.log('Verified ablation and full-table values.');
+
+// The gallery shows priority: three featured cards, then compact cards, each labeled with its agenda theme.
+const featured = home.slice(home.indexOf('class="project-featured"'), home.indexOf('class="project-more"'));
+assert.deepEqual([...featured.matchAll(/id="project-([^"]+)"/g)].map(m => m[1]), projects.slice(0,3).map(p => p.id), 'Top three projects lead the gallery');
+assert.equal((home.match(/class="project-row is-compact"/g) || []).length, projects.length - 3, 'Remaining projects use compact cards');
+for (const theme of ['Shared context', 'Coordinated agents', 'Inspectable evidence']) assert.ok(featured.includes(theme) || home.includes(`/ ${theme}</p>`), `Missing theme label: ${theme}`);
+assert.ok(!home.includes('class="diagram-caption"'), 'Gallery thumbnails carry no captions');
+console.log('Verified gallery priority, compact cards, and theme labels.');

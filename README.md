@@ -64,4 +64,4 @@ Paper figures open in an accessible dialog with zoom, fit-to-view, original-imag
 
 Each case study follows one order: contribution and finding, demo loop (where available), Figure 1, evidence with its caveat, method (collapsed), next question, full demo, and one Paper & sources block with links, the source note, and BibTeX. Each gallery card is a single link to its case study.
 
-The homepage opens with a three-part research agenda linked to its projects. The folio previews the four lead projects; Parallax, VirT-Lab, and EnactiveCanvas show their silent demo loops, and From Prediction to Execution shows its original figure. The gallery below lists all six projects.
+The homepage opens with a three-part research agenda linked to its projects. The folio previews the four lead projects; Parallax, VirT-Lab, and EnactiveCanvas show their silent demo loops, and From Prediction to Execution shows its original figure. The gallery features the top three projects in large cards and lists the other three in a compact row; every card carries its agenda theme.

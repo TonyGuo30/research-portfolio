@@ -25,6 +25,14 @@ const diagram = (id) => {
   return `<div class="diagram diagram-consent"><div class="diagram-top">Policy claims ↔ Observable choices</div><div class="diagram-flow">${node('Snapshot',['Monthly observations','Policy + interface'])}${flowArrow}${node('Align',['Clause changes','UI predicates'],true)}${flowArrow}${node('Audit',['Claim–UI alignment','Consent friction'])}</div><div class="timeline-strip"><span>t₁</span><i></i><span>t₂</span><i></i><span>t₃</span><i></i><span>tₙ</span></div><div class="diagram-bottom">Longitudinal comparison · No measured values depicted</div></div>`;
 };
 
+// Research agenda: three themes. They lead the hero and label every gallery card.
+const agenda = [
+  ['Shared context','How can human–agent systems preserve intent across tools and time?',['parallax','enactivecanvas']],
+  ['Coordinated agents','How can agent teams support the study of human collaboration?',['virt-lab']],
+  ['Inspectable evidence','How can AI-generated models and retrieved evidence become easier to audit?',['prediction-to-execution','hidden-in-plain-text','consentdiff']]
+];
+const themeOf = id => agenda.find(([, , ids]) => ids.includes(id))[0];
+
 function projectVisual(p) {
   const media = p.image || p.teaser;
   if (!media) return diagram(p.id);
@@ -42,7 +50,7 @@ function resultTable(r) {
 }
 
 function projectRow(p) {
-  return `<article class="project-row" id="project-${p.id}"><figure class="project-visual">${projectVisual(p)}<figcaption class="diagram-caption">${p.teaser?.caption || p.caption}</figcaption></figure><div class="project-summary"><p class="eyebrow">${p.number} / ${p.category}</p><h3><a class="card-link" href="work/${p.id}/">${p.title}</a></h3><p class="subtitle">${p.subtitle}</p><p class="summary">${p.summary}</p><span class="text-link card-cue" aria-hidden="true">Read case study ${arrow}</span><p class="project-meta">${p.meta}</p></div></article>`;
+  return `<article class="project-row" id="project-${p.id}"><figure class="project-visual">${projectVisual(p)}</figure><div class="project-summary"><p class="eyebrow">${p.number} / ${themeOf(p.id)}</p><h3><a class="card-link" href="work/${p.id}/">${p.title}</a></h3><p class="subtitle">${p.subtitle}</p><p class="summary">${p.summary}</p><span class="text-link card-cue" aria-hidden="true">Read case study ${arrow}</span><p class="project-meta">${p.meta}</p></div></article>`;
 }
 
 const related = {
@@ -72,11 +80,11 @@ export function caseStudy(p) {
     ${p.image ? leadFigure(p) : ''}
     <section class="case-chapter" id="case-evidence">
       <div class="chapter-heading"><p class="eyebrow">Evidence</p><h2>${brief.evidenceTitle}</h2></div>
-      ${evidenceVisual(p)}
+      ${evidenceVisual(p) || manuscriptGallery(p,'evidence')}
       <p class="study-prose">${p.evidence}</p>
       ${p.evidenceDetail?`<p class="study-prose">${p.evidenceDetail}</p>`:''}
       <p class="evidence-caveat">${brief.caveat}</p>
-      ${manuscriptGallery(p,'evidence')}
+      ${evidenceVisual(p) ? manuscriptGallery(p,'evidence') : ''}
       ${p.results?fold({cls:'study-detail', kind:'Data', title:'Full results table and prediction errors', meta:tableMeta(p.results), body:resultTable(p.results)}):''}
       ${(p.tables||[]).map(table=>fold({cls:'study-detail', kind:'Data', title:table.label, meta:tableMeta(table), body:resultTable(table)})).join('')}
     </section>
@@ -98,13 +106,14 @@ export function caseStudy(p) {
   </article>`.replace(/^[ \t]+$/gm, '');
 }
 
-export const projectList=projects.map(projectRow).join('');
+// Compact card for the projects after the top three: figure, theme, title, subtitle, venue.
+function compactRow(p) {
+  return `<article class="project-row is-compact" id="project-${p.id}"><figure class="project-visual">${projectVisual(p)}</figure><div class="project-summary"><p class="eyebrow">${p.number} / ${themeOf(p.id)}</p><h3><a class="card-link" href="work/${p.id}/">${p.title}</a></h3><p class="subtitle">${p.subtitle}</p><p class="project-meta">${p.meta}</p></div></article>`;
+}
+// The gallery follows research priority: three featured cards, then a compact row.
+export const projectList=`<div class="project-featured">${projects.slice(0,3).map(projectRow).join('')}</div><div class="project-more"><p class="eyebrow project-more-label">More research</p><div class="project-more-grid">${projects.slice(3).map(compactRow).join('')}</div></div>`;
 
-const agenda = [
-  ['Shared context','How can human–agent systems preserve intent across tools and time?',['parallax','enactivecanvas']],
-  ['Coordinated agents','How can agent teams support the study of human collaboration?',['virt-lab']],
-  ['Inspectable evidence','How can AI-generated models and retrieved evidence become easier to audit?',['prediction-to-execution','hidden-in-plain-text']]
-];
+
 export const heroAgenda = `<ol class="hero-agenda" aria-label="Research agenda">${agenda.map(([theme,question,ids])=>`<li><span class="agenda-theme">${theme}</span><span class="agenda-body"><span class="agenda-question">${question}</span><span class="agenda-work">${ids.map(id=>{const project=projects.find(item=>item.id===id);return `<a href="work/${id}/">${project.title}</a>`;}).join('<span aria-hidden="true"> · </span>')}</span></span></li>`).join('')}</ol>`;
 export const homeContinuation=`
   <section id="writing" class="writing-section" aria-labelledby="writing-title"><div class="section-line"><p class="eyebrow">02 — Research record</p><span>Publications & manuscripts</span></div><h2 id="writing-title" class="section-title">Selected writing</h2><div class="publication-list">${publications.map(p=>`<article class="publication"><details><summary><h3>${p.title}</h3></summary><p class="publication-subtitle">${p.subtitle}</p><p class="publication-authors">${p.authors}</p>${p.bibtex?citeBlock(p):''}</details><p class="publication-venue">${p.venue}</p>${p.caseId?`<a class="paper-link" href="work/${p.caseId}/">Case study ${arrow}</a>`:external(p.url,'Paper','paper-link')}</article>`).join('')}</div></section>

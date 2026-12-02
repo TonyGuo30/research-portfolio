@@ -711,3 +711,19 @@ html:not(.js-ready) .teaser-label{display:none}
   .fold-body{padding:4px 14px 16px}
 }
 @media(prefers-reduced-motion:reduce){.fold-icon{transition:none}}
+
+/* Gallery priority: three featured cards, then a compact three-across row */
+#project-list .project-row .project-visual{background:#e9ece2}
+.project-more{margin-top:44px}
+.project-more-label{margin:0 0 16px}
+.project-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#project-list .project-row.is-compact{display:flex;flex-direction:column;gap:0;padding:14px;margin:0;align-items:stretch}
+.project-row.is-compact .project-visual{padding:12px;aspect-ratio:16/10;justify-content:center}
+.project-row.is-compact .card-media-plain{padding:8px;height:100%;display:flex;align-items:center}
+.project-row.is-compact .card-media-plain img{width:100%;height:100%;object-fit:contain}
+.project-row.is-compact .project-summary{padding:18px 6px 6px;display:flex;flex-direction:column;flex:1}
+.project-row.is-compact .project-summary h3{font-size:28px;margin:12px 0 8px;letter-spacing:-.03em}
+.project-row.is-compact .subtitle{font-size:16px;line-height:1.45}
+.project-row.is-compact .project-meta{margin-top:auto;padding-top:16px}
+@media(max-width:1000px){.project-more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.project-more-grid{grid-template-columns:1fr;gap:16px}.project-more{margin-top:32px}}
