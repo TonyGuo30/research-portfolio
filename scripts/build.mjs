@@ -1,5 +1,5 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { folio, workIndex } from './folio.mjs';
+import { folio } from './folio.mjs';
 import { projects } from '../dist/content.js';
 import { projectList, homeContinuation, footer, caseStudy, heroAgenda } from './templates.mjs';
 
@@ -34,7 +34,7 @@ const homeMeta = meta({url: SITE, type: 'website', title: 'Tony (Haoze) Guo — 
   image: 'assets/og/parallax.jpg', alt: 'Parallax Figure 1: the Grounding Loop connecting conversation and applications.'})
   + `\n  <script type="application/ld+json">${JSON.stringify(person)}</script>`;
 const home = shell.replace('  {{BASE}}\n', '').replace('{{META}}', homeMeta).replace('{{AGENDA}}', heroAgenda).replace('{{PROJECTS}}', projectList)
-  .replace('{{FOLIO}}', folio).replace('{{WORK_INDEX}}', workIndex)
+  .replace('{{FOLIO}}', folio)
   .replace('{{CONTINUATION}}', homeContinuation).replace('{{FOOTER}}', footer);
 await writeFile(new URL('index.html', root), home);
 

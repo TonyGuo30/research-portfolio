@@ -554,3 +554,37 @@ html:not(.js-ready) .teaser-label{display:none}
 .folio-teaser .teaser-frame{aspect-ratio:auto!important}
 .demo-video-standalone{max-width:1100px;margin:24px auto 48px}
 .demo-video-standalone .eyebrow{margin-bottom:8px}
+
+/* Phase 2 · one link per gallery card: the title link covers the whole card */
+.project-row{position:relative}
+.project-row .card-link::after{content:'';position:absolute;inset:0;border-radius:inherit;z-index:1}
+.project-row:has(.card-link:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.project-row .card-link:focus-visible{outline:0}
+.card-media-plain{padding:12px}
+.project-row:hover .card-cue .arrow-icon{background:var(--accent);transform:rotate(45deg)}
+.card-media-plain{transition:transform .4s}
+.project-row:hover .card-media-plain{transform:translateY(-3px)}
+
+/* Phase 2 · plain lead figure on case studies */
+.lead-figure{max-width:1100px;margin:0 auto 40px}
+.lead-figure-paper{background:#fff;border:1px solid #d8d9d2;border-radius:4px;box-shadow:0 8px 22px #28352f0b;padding:18px 20px 20px}
+.lead-figure .artifact-topline{margin-bottom:12px}
+.lead-figure .manuscript-image{position:relative;display:block;padding-bottom:28px}
+.lead-figure img{display:block;width:100%;height:auto}
+.lead-figure figcaption{margin-top:14px;font:16px/1.5 var(--serif);color:var(--ink);max-width:860px}
+#case-contribution .lead-figure{margin:28px 0 32px}
+
+/* Phase 2 · Parallax usability: both cohorts side by side */
+.chart-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.chart-panels .chart-panel[hidden]{display:block}
+
+/* Phase 2 · one Paper & sources block at the end of each case study */
+.case-sources{max-width:1100px;margin:8px auto 40px;padding-top:22px;border-top:1px solid var(--line)}
+.case-sources h2.eyebrow{margin:0 0 14px;font-weight:400}
+.case-sources .evidence-links{margin-bottom:6px}
+.case-sources .source-note{padding:12px 0 16px}
+.case-sources .cite-detail{border-top:1px solid var(--line)}
+.case-navigation{justify-content:flex-end}
+@media(max-width:760px){.chart-panels{grid-template-columns:1fr}.lead-figure-paper{padding:12px}.lead-figure figcaption{font-size:15px}}
+.lead-figure .manuscript-image{border:0;padding:0 0 28px}
+.lead-figure .manuscript-image img{aspect-ratio:auto;max-height:640px;object-fit:contain}

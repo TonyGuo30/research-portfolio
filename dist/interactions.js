@@ -1,38 +1,8 @@
 // Progressive interactions. Content and primary navigation remain ordinary HTML.
-const groups = {
-  human: ['parallax', 'enactivecanvas', 'consentdiff'],
-  agents: ['parallax', 'virt-lab'],
-  trust: ['prediction-to-execution', 'hidden-in-plain-text', 'consentdiff']
-};
 let projectData = [];
-let revealObserver;
 let progress;
 let readingFrame = 0;
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-export function setProjectFilter(filter) {
-  if (filter !== 'all' && !groups[filter]) return;
-  let visible = 0;
-  document.querySelectorAll('.project-row').forEach(row => {
-    const show = filter === 'all' || groups[filter].includes(row.id.slice('project-'.length));
-    row.hidden = !show;
-    if (show) visible++;
-  });
-  document.querySelectorAll('[data-filter]').forEach(button => {
-    button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-  });
-  document.querySelector('.result-count').textContent = `${visible} project${visible === 1 ? '' : 's'}`;
-  document.dispatchEvent(new CustomEvent('portfolio:filter', {detail:{filter,ids:[...document.querySelectorAll('.project-row:not([hidden])')].map(row=>row.id.slice(8))}}));
-  revealSections();
-  refreshReading();
-}
-
-export function revealSections() {
-  if (!revealObserver) return;
-  document.querySelectorAll('.project-row, .lens-grid article, .background-heading, .code-section').forEach(el => {
-    if (!el.hidden && !el.dataset.revealed) revealObserver.observe(el);
-  });
-}
 
 export function refreshReading() {
   if (readingFrame) return;
@@ -96,7 +66,7 @@ function initializeViewer() {
     trigger = link;
     let label = project.image ? 'Figure 1' : 'Conceptual teaser';
     if (supplemental) {
-      label = supplemental.section === 'walkthrough' ? `Demo · ${supplemental.title}` : `Figure ${supplemental.number}: ${supplemental.title}`;
+      label = `Figure ${supplemental.number}: ${supplemental.title}`;
     }
     dialog.querySelector('#viewer-title').textContent = `${project.title} · ${label}`;
     dialog.querySelector('.viewer-caption').textContent = supplemental ? `${supplemental.source} · ${supplemental.caption}` : media.caption || project.caption;
@@ -142,26 +112,6 @@ export function initializeInteractions(projects) {
   progress.className = 'reading-progress';
   progress.setAttribute('aria-hidden', 'true');
   document.body.prepend(progress);
-  if ('IntersectionObserver' in window) {
-    revealObserver = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting) continue;
-        target.dataset.revealed = 'true';
-        if (!reducedMotion()) target.classList.add('reveal-in');
-        revealObserver.unobserve(target);
-      }
-    }, {threshold: 0.08});
-  }
-  document.querySelectorAll('[data-filter]').forEach(button => {
-    button.addEventListener('click', () => setProjectFilter(button.dataset.filter));
-  });
-  document.querySelectorAll('[data-theme]').forEach(button => {
-    button.addEventListener('click', () => {
-      setProjectFilter(button.dataset.theme);
-      document.querySelector('#selected-work').scrollIntoView({behavior: reducedMotion() ? 'instant' : 'smooth'});
-      document.querySelector(`[data-filter="${button.dataset.theme}"]`).focus({preventScroll:true});
-    });
-  });
   const copy = document.querySelector('.copy-email');
   copy?.addEventListener('click', async () => {
     const status = document.querySelector('.copy-status');

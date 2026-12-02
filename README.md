@@ -20,14 +20,15 @@ npm run check
 
 - `dist/content.js`: project narratives, metadata, publication records, and BibTeX. Project `number` sets the featured order: Parallax, VirT-Lab, EnactiveCanvas, From Prediction to Execution, Hidden-in-Plain-Text, ConsentDiff.
 - `scripts/page-shell.html`: site metadata, header, and introduction.
-- `scripts/templates.mjs`: project pages, conceptual diagrams, and shared sections.
+- `scripts/templates.mjs`: homepage sections and case-study pages. `scripts/case-visuals.mjs` holds figures, charts, demo loops, and full demos.
 - `scripts/case-briefs.mjs`: concise contribution summaries, evidence highlights, and visible research qualifications. Keep these consistent with `dist/content.js`.
 - `scripts/build.mjs`: generates the complete homepage and six case-study HTML pages, including canonical links, link-preview metadata, and the homepage JSON-LD profile.
 - `dist/app.js`: optional menu interactions and compatibility with old hash links.
-- `dist/archive.js`: local research search, keyboard navigation, folio selection, and Gallery / Index browsing.
-- `scripts/folio.mjs`: static markup for manuscript previews and the research index.
-- `dist/interactions.js`: topic filtering, figure viewer, reading progress, reveal motion, copy-email, and copy-BibTeX behavior.
-- `dist/teaser.js`: the silent Parallax demo loop. It plays only while visible, never autoplays with reduced motion, and always has a visible pause button.
+- `dist/archive.js`: switches between the four projects in the homepage folio.
+- `scripts/folio.mjs`: static markup for the homepage folio.
+- `dist/interactions.js`: figure viewer, reading progress and chapter highlighting, copy-email, and copy-BibTeX behavior.
+- `dist/work-navigation.js`: returns readers to the folio panel or gallery card they came from.
+- `dist/teaser.js`: the silent demo loops (Parallax, VirT-Lab, EnactiveCanvas). They play only while visible, never autoplay with reduced motion, and always have a visible pause button.
 - `dist/index.html` and `dist/work/*/index.html`: generated output; edit the templates and run `npm run build`.
 - `dist/styles.css`: responsive screen layout.
 - `dist/assets/Tony_Guo_Resume.pdf`: the supplied CV, unchanged.
@@ -49,7 +50,7 @@ Repository: https://github.com/TonyGuo30/research-portfolio
 
 Push changes to `main` to publish automatically. The GitHub Actions workflow in `.github/workflows/pages.yml` builds the pages, checks JavaScript and complete project content, and deploys only `dist/` to GitHub Pages. Deployment progress appears in the repository’s Actions tab. GitHub Pages uses GitHub Actions as its publishing source.
 
-`dist/` is a complete static site. All asset paths are relative so a repository subpath works. The dependency-free build runs in Node.js. No API keys, backend, analytics, or third-party scripts are required. All research content, project links, chapter anchors, and publication disclosures work without JavaScript; filtering and the figure viewer are optional enhancements.
+`dist/` is a complete static site. All asset paths are relative so a repository subpath works. The dependency-free build runs in Node.js. No API keys, backend, analytics, or third-party scripts are required. All research content, project links, chapter anchors, and publication disclosures work without JavaScript; the figure viewer and demo loop controls are optional enhancements.
 
 Use `npm run dev` or a static host to enable the optional ES-module interactions. Static project content remains readable even if those scripts cannot load.
 
@@ -59,8 +60,8 @@ The portfolio is grounded in the supplied CV, papers, website, and repositories.
 
 ## Interaction design
 
-Use the homepage research map or topic filters to explore related projects. Paper figures open in an accessible dialog with zoom, fit-to-view, original-image links, and Escape dismissal. Case studies have individual static URLs and native chapter anchors; older `#work/` links redirect to their corresponding pages. Publication rows expand to show bibliographic details. Motion respects the device’s reduced-motion setting.
+Paper figures open in an accessible dialog with zoom, fit-to-view, original-image links, and Escape dismissal. Case studies have individual static URLs and native chapter anchors; older `#work/` links redirect to their corresponding pages. Publication rows expand to show bibliographic details and BibTeX. Motion respects the device’s reduced-motion setting.
 
-Case studies start with a concise reading layer. Native disclosures expose methods, study details, results tables, and source notes; all source-backed narratives remain in the HTML. The optional “Show all details” control expands the full record. The figure viewer uses a neutral white and gray surface.
+Each case study follows one order: contribution and finding, demo loop (where available), Figure 1, evidence with its caveat, method (collapsed), next question, full demo, and one Paper & sources block with links, the source note, and BibTeX. Each gallery card is a single link to its case study.
 
-The homepage opens with a three-part research agenda linked to its projects. The folio previews the four lead projects; Parallax, VirT-Lab, and EnactiveCanvas show their silent demo loops; From Prediction to Execution shows its original figure. Gallery remains the default and works without JavaScript; Index offers a compact six-project list with synchronized topic filters and inline previews on mobile. Find work (Cmd/Ctrl+K) searches project titles, topics, research questions, and contributions locally. Escape restores focus. All enhancements respect reduced-motion preferences. No System sketches are included.
+The homepage opens with a three-part research agenda linked to its projects. The folio previews the four lead projects; Parallax, VirT-Lab, and EnactiveCanvas show their silent demo loops, and From Prediction to Execution shows its original figure. The gallery below lists all six projects.

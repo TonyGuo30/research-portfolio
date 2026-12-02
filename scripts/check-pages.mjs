@@ -30,27 +30,30 @@ for (const project of projects) {
 assert.ok(!home.includes('{{'), 'Unrendered home template');
 console.log(`Verified all ${projects.length} projects and complete case studies are present without JavaScript.`);
 
-// Guard figure bounds and static evidence fallbacks, including the GitHub Pages base.
+// Each case study shows its lead figure whole, keeps chart values in the HTML,
+// and ends with one Paper & sources block.
 for (const project of projects) {
   const page=await readFile(new URL(`work/${project.id}/index.html`,root),'utf8');
-  if(project.image || project.teaser){
-    const media = project.image || project.teaser;
-    assert.ok(page.includes(`url(work/${project.id}/#figure-crop)`));
-    const bounds=[...page.matchAll(/data-figure-view="([\d ]+)"/g)].map(match=>match[1].split(' ').map(Number));
-    assert.equal(bounds.length,4);
-    const regions=[...page.matchAll(/data-region="(\d+)"/g)].map(match=>Number(match[1]));
-    assert.deepEqual(regions,[1,2,3], `Missing figure targets: ${project.id}`);
-    for(const [x,y,w,h] of bounds){
-      assert.ok(w>0 && h>0 && x>=0 && y>=0);
-      assert.ok(x+w<=media.width+1 && y+h<=media.height+1, `Out-of-bounds crop: ${project.id}`);
-    }
-  }
+  const media = project.image || project.teaser;
+  assert.ok(page.includes('class="lead-figure"') && page.includes(`src="${media.src}"`), `Missing lead figure: ${project.id}`);
+  assert.ok(!page.includes('data-figure-view') && !page.includes('class="demo-walkthrough"'), `Removed figure controls returned: ${project.id}`);
   assert.ok(!/class="chart-panel"[^>]* hidden/.test(page),'Charts must survive without JavaScript');
   if(project.results){
     for(const row of project.results.rows) for(const value of row.slice(1,3)) assert.ok(page.includes(`<strong>${value}</strong>`));
   }
+  assert.equal((page.match(/id="case-sources"/g) || []).length, 1, `One Paper & sources block: ${project.id}`);
+  assert.ok(!page.includes('Back to selected work'), `Duplicate back link: ${project.id}`);
 }
-console.log('Verified original-figure crop bounds, deployment-safe clip paths, and chart values.');
+// The homepage keeps one way to browse: the folio and the gallery, one link per card.
+for (const gone of ['id="research-lens"', 'id="work-index"', 'data-filter=', 'search-trigger', 'data-work-view']) {
+  assert.ok(!home.includes(gone), `Removed homepage element returned: ${gone}`);
+}
+for (const project of projects) {
+  const row = home.match(new RegExp(`<article class="project-row" id="project-${project.id}">[\\s\\S]*?</article>`))[0];
+  assert.equal((row.match(/<a /g) || []).length, 1, `Gallery card should have one link: ${project.id}`);
+}
+console.log('Verified lead figures, chart values, one sources block per case study, and a single-link gallery.');
+
 
 // Every local file a page references must ship, including posters and preview images.
 import { publications } from '../dist/content.js';

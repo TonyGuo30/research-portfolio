@@ -1,6 +1,6 @@
 import { projects, publications } from '../dist/content.js';
 import { briefs } from './case-briefs.mjs';
-import { artifactViewer, demoLoopVideo, demoVideoSection, demoWalkthrough, evidenceVisual, manuscriptGallery } from './case-visuals.mjs';
+import { demoLoopVideo, demoVideoSection, evidenceVisual, leadFigure, manuscriptGallery } from './case-visuals.mjs';
 
 const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let citeCount = 0;
@@ -23,8 +23,7 @@ const diagram = (id) => {
 function projectVisual(p) {
   const media = p.image || p.teaser;
   if (!media) return diagram(p.id);
-  return `<div class="card-media"><a class="case-image" href="work/${p.id}/" aria-label="Read ${p.title} case study"><img class="paper-figure" src="${media.src}" width="${media.width}" height="${media.height}" alt="${media.alt}" loading="lazy" decoding="async"></a>
-    <a class="card-expand paper-figure-link" data-project="${p.id}" href="${media.src}" target="_blank" rel="noopener noreferrer" aria-label="Expand ${p.title} figure">Expand figure ${arrow}</a></div>`;
+  return `<div class="card-media card-media-plain"><img class="paper-figure" src="${media.src}" width="${media.width}" height="${media.height}" alt="${media.alt}" loading="lazy" decoding="async"></div>`;
 }
 
 function projectMetadata(p) {
@@ -39,7 +38,7 @@ function resultTable(p) {
 }
 
 function projectRow(p) {
-  return `<article class="project-row" id="project-${p.id}"><figure class="project-visual">${projectVisual(p)}<figcaption class="diagram-caption">${p.teaser?.caption || p.caption}</figcaption></figure><div class="project-summary"><p class="eyebrow">${p.number} / ${p.category}</p><h3><a href="work/${p.id}/">${p.title}</a></h3><p class="subtitle">${p.subtitle}</p><p class="summary">${p.summary}</p><a class="text-link" href="work/${p.id}/" aria-label="Read ${p.title} case study">Read case study ${arrow}</a><p class="project-meta">${p.meta}</p></div></article>`;
+  return `<article class="project-row" id="project-${p.id}"><figure class="project-visual">${projectVisual(p)}<figcaption class="diagram-caption">${p.teaser?.caption || p.caption}</figcaption></figure><div class="project-summary"><p class="eyebrow">${p.number} / ${p.category}</p><h3><a class="card-link" href="work/${p.id}/">${p.title}</a></h3><p class="subtitle">${p.subtitle}</p><p class="summary">${p.summary}</p><span class="text-link card-cue" aria-hidden="true">Read case study ${arrow}</span><p class="project-meta">${p.meta}</p></div></article>`;
 }
 
 const related = {
@@ -66,7 +65,7 @@ export function caseStudy(p) {
     </header>
     <nav class="case-toc" aria-label="On this page">${[['question','Overview'],['evidence','Evidence'],['contribution','Method'],['next','Next question']].map(([id,label])=>`<a href="work/${p.id}/#case-${id}" data-section="case-${id}">${label}</a>`).join('')}</nav>
     ${p.demoLoop ? `<section class="case-teaser" aria-label="${p.title} in use">${demoLoopVideo(p.demoLoop)}<p>${p.demoLoop.caption} <a href="${p.demoLoop.full}">${p.demoLoop.fullLabel} <span aria-hidden="true">↓</span></a></p></section>` : ''}
-    ${p.image ? artifactViewer(p) : ''}
+    ${p.image ? leadFigure(p) : ''}
     <section class="case-chapter" id="case-evidence">
       <div class="chapter-heading"><p class="eyebrow">Evidence</p><h2>${brief.evidenceTitle}</h2></div>
       ${evidenceVisual(p)}
@@ -75,22 +74,24 @@ export function caseStudy(p) {
       <p class="evidence-caveat">${brief.caveat}</p>
       ${manuscriptGallery(p,'evidence')}
       ${p.results?`<details class="case-detail study-detail"><summary>Full results table and prediction errors</summary>${resultTable(p)}</details>`:''}
-      <div class="evidence-links">${p.links.filter(l=>!l.url.startsWith('assets/')).map(l=>external(l.url,l.label)).join('')}</div>
     </section>
     <section class="case-chapter" id="case-contribution">
       <div class="chapter-heading"><p class="eyebrow">Research question &amp; method</p><h2>${p.question}</h2></div>
       <p class="study-prose">${p.contribution}</p>
-      ${p.teaser ? artifactViewer(p) : ''}
+      ${p.teaser ? leadFigure(p) : ''}
       ${manuscriptGallery(p,'method')}
       <details class="case-detail method-notes"><summary>${brief.methodLabel}</summary>
         <div class="detail-body"><p>${p.context}</p><ol>${p.methods.map(([title,description])=>`<li><strong>${title}</strong><p>${description}</p></li>`).join('')}</ol></div>
       </details>
     </section>
     <section class="case-next-question" id="case-next"><p class="eyebrow">Next question</p><h2>${p.questionNext}</h2><p class="study-prose">${p.evaluation}</p></section>
-    ${(()=>{ const cites=publications.filter(pub=>pub.project===p.id && pub.bibtex); return `<details class="case-detail source-detail"><summary>Sources & attribution${cites.length?' · Cite':''}</summary><p class="source-note">${p.source}</p>${cites.map(citeBlock).join('')}</details>`; })()}
-    ${demoWalkthrough(p)}
     ${demoVideoSection(p)}
-    <nav class="case-navigation" aria-label="Case study navigation"><a class="text-link" href="#project-${p.id}">← Back to selected work</a><a class="next-project-link" href="work/${next.id}/"><img src="${preview.src}" alt="" width="${preview.width}" height="${preview.height}" loading="lazy"><span class="related-copy"><span class="eyebrow">Related work</span><strong>${next.title}</strong><span class="next-project-subtitle">${connection}</span></span><span class="next-project-arrow" aria-hidden="true">↗</span></a></nav>
+    ${(()=>{
+      const links=p.links.filter(l=>!l.url.startsWith('assets/'));
+      const cites=publications.filter(pub=>pub.project===p.id && pub.bibtex);
+      return `<section class="case-sources" id="case-sources" aria-labelledby="sources-title"><h2 id="sources-title" class="eyebrow">Paper &amp; sources</h2>${links.length?`<div class="evidence-links">${links.map(l=>external(l.url,l.label)).join('')}</div>`:''}<p class="source-note">${p.source}</p>${cites.length?`<details class="case-detail cite-detail"><summary>Cite · BibTeX</summary>${cites.map(citeBlock).join('')}</details>`:''}</section>`;
+    })()}
+    <nav class="case-navigation" aria-label="Related work"><a class="next-project-link" href="work/${next.id}/"><img src="${preview.src}" alt="" width="${preview.width}" height="${preview.height}" loading="lazy"><span class="related-copy"><span class="eyebrow">Related work</span><strong>${next.title}</strong><span class="next-project-subtitle">${connection}</span></span><span class="next-project-arrow" aria-hidden="true">↗</span></a></nav>
   </article>`.replace(/^[ \t]+$/gm, '');
 }
 
@@ -103,9 +104,8 @@ const agenda = [
 ];
 export const heroAgenda = `<ol class="hero-agenda" aria-label="Research agenda">${agenda.map(([theme,question,ids])=>`<li><span class="agenda-theme">${theme}</span><span class="agenda-body"><span class="agenda-question">${question}</span><span class="agenda-work">${ids.map(id=>{const project=projects.find(item=>item.id===id);return `<a href="work/${id}/">${project.title}</a>`;}).join('<span aria-hidden="true"> · </span>')}</span></span></li>`).join('')}</ol>`;
 export const homeContinuation=`
-  <section id="research-lens" class="lens-section" aria-labelledby="lens-title"><div class="section-line"><p class="eyebrow">02 — Research lens</p><span>Questions for graduate study</span></div><h2 id="lens-title" class="section-title">Context. Evidence. Agency.</h2><div class="lens-grid"><article><p class="lens-number">01</p><h3>Shared context</h3><p>How can human–agent systems preserve intent across tools and time?</p><a href="work/parallax/">Through Parallax <span aria-hidden="true">↗</span></a><a href="work/enactivecanvas/">Through EnactiveCanvas <span aria-hidden="true">↗</span></a></article><article><p class="lens-number">02</p><h3>Coordinated agents</h3><p>How can agent teams support the study of human collaboration?</p><a href="work/virt-lab/">Through VirT-Lab <span aria-hidden="true">↗</span></a></article><article><p class="lens-number">03</p><h3>Inspectable evidence</h3><p>How can AI-generated models and retrieved evidence become easier to audit?</p><a href="work/prediction-to-execution/">Through stage-aware evaluation <span aria-hidden="true">↗</span></a><a href="work/hidden-in-plain-text/">Through Hidden-in-Plain-Text <span aria-hidden="true">↗</span></a></article></div></section>
-  <section id="writing" class="writing-section" aria-labelledby="writing-title"><div class="section-line"><p class="eyebrow">03 — Research record</p><span>Publications & manuscripts</span></div><h2 id="writing-title" class="section-title">Selected writing</h2><div class="publication-list">${publications.map(p=>`<article class="publication"><details><summary><h3>${p.title}</h3></summary><p class="publication-subtitle">${p.subtitle}</p><p class="publication-authors">${p.authors}</p>${p.bibtex?citeBlock(p):''}</details><p class="publication-venue">${p.venue}</p>${p.caseId?`<a class="paper-link" href="work/${p.caseId}/">Case study ${arrow}</a>`:external(p.url,'Paper','paper-link')}</article>`).join('')}</div></section>
-  <section id="background" class="background-section" aria-labelledby="background-title"><div class="section-line"><p class="eyebrow">04 — Background</p><span>Research through building</span></div><div class="background-heading"><h2 id="background-title">An engineering foundation.<br>A human-centered direction.</h2><div><h3>University of Wisconsin–Madison</h3><p>B.S. Computer Engineering & Computer Science</p><p>Expected May 2027 · Honors in Computer Science</p></div></div><div class="experience-list"><article><h3>Yifang’s Lab</h3><p>Task context and grounding in human–AI collaboration</p><span>2026</span></article><article><h3>People and Robots Laboratory</h3><p>Comparing and reproducing LLM behavior across versions</p><span>From 2025</span></article><article><h3>RINGZ Lab · Notre Dame</h3><p>Backend systems for multi-agent team simulations</p><span>Summer 2025</span></article><article><h3>Oshkosh × UW–Madison</h3><p>AI-ready data, source lineage, and retrieval pipelines</p><span>From Sep 2026</span></article></div></section>
+  <section id="writing" class="writing-section" aria-labelledby="writing-title"><div class="section-line"><p class="eyebrow">02 — Research record</p><span>Publications & manuscripts</span></div><h2 id="writing-title" class="section-title">Selected writing</h2><div class="publication-list">${publications.map(p=>`<article class="publication"><details><summary><h3>${p.title}</h3></summary><p class="publication-subtitle">${p.subtitle}</p><p class="publication-authors">${p.authors}</p>${p.bibtex?citeBlock(p):''}</details><p class="publication-venue">${p.venue}</p>${p.caseId?`<a class="paper-link" href="work/${p.caseId}/">Case study ${arrow}</a>`:external(p.url,'Paper','paper-link')}</article>`).join('')}</div></section>
+  <section id="background" class="background-section" aria-labelledby="background-title"><div class="section-line"><p class="eyebrow">03 — Background</p><span>Research through building</span></div><div class="background-heading"><h2 id="background-title">An engineering foundation.<br>A human-centered direction.</h2><div><h3>University of Wisconsin–Madison</h3><p>B.S. Computer Engineering & Computer Science</p><p>Expected May 2027 · Honors in Computer Science</p></div></div><div class="experience-list"><article><h3>Yifang’s Lab</h3><p>Task context and grounding in human–AI collaboration</p><span>2026</span></article><article><h3>People and Robots Laboratory</h3><p>Comparing and reproducing LLM behavior across versions</p><span>From 2025</span></article><article><h3>RINGZ Lab · Notre Dame</h3><p>Backend systems for multi-agent team simulations</p><span>Summer 2025</span></article><article><h3>Oshkosh × UW–Madison</h3><p>AI-ready data, source lineage, and retrieval pipelines</p><span>From Sep 2026</span></article></div></section>
   <section class="code-section" aria-labelledby="code-title"><div><p class="eyebrow">Supporting engineering work</p><h2 id="code-title">From ideas to working systems.</h2><p>A few public repositories alongside the research.</p>${external('https://github.com/TonyGuo30','Explore GitHub')}</div><div class="repo-list">${[['agent-arcade','Agent Arcade','TypeScript · Interactive agent environment'],['NutriPath','NutriPath','Java · Nutrition learning & meal planning'],['Pokemon-Fusion-Art-Generator','Pokémon Fusion Art Generator','Python · CS 566 course project']].map(([slug,title,desc])=>`<a href="https://github.com/TonyGuo30/${slug}" target="_blank" rel="noopener noreferrer"><span><strong>${title}</strong><small>${desc}</small></span>${arrow}</a>`).join('')}</div></section>`;
 
 const built = new Date();

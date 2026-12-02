@@ -3,9 +3,10 @@ export function initializeWorkNavigation(projects) {
   const ids = new Set(projects.map(project=>project.id));
   const page = new URL(location.href);
   const encoded = page.searchParams.get('fromWork') || history.state?.fromWork;
-  const [layout,filter,id] = String(encoded || '').split('.');
-  const valid = ids.has(id) && ['folio','gallery','index'].includes(layout)
-    && ['all','human','agents','trust'].includes(filter);
+  // Origin is "layout.projectId"; older links carried a filter in the middle.
+  const parts = String(encoded || '').split('.');
+  const [layout, id] = [parts[0], parts[parts.length - 1]];
+  const valid = ids.has(id) && ['folio','gallery'].includes(layout);
   const study = document.querySelector('.case-study');
   if (!study && page.searchParams.has('fromWork')) {
     page.searchParams.delete('fromWork');
@@ -49,8 +50,6 @@ export function initializeWorkNavigation(projects) {
 
   function restore() {
     if (!valid) return;
-    document.querySelector(`[data-filter="${filter}"]`)?.click();
-    document.querySelector(`[data-work-view="${layout==='index'?'index':'gallery'}"]`)?.click();
     const card = document.getElementById('project-'+id);
     let target = card.querySelector('h3 a');
     if (layout==='folio') {
@@ -58,10 +57,6 @@ export function initializeWorkNavigation(projects) {
       if (!panel) return;
       document.querySelector(`[data-folio="${panel.dataset.folioPanel}"]`).click();
       target=panel.querySelector('h2 a');
-    }
-    if (layout==='index') {
-      target=document.querySelector(`[data-index-select="${id}"]`);
-      target.click();
     }
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'center',behavior:'instant'});
@@ -73,15 +68,14 @@ export function initializeWorkNavigation(projects) {
 
   document.addEventListener('click',event=>{
     const link=event.target.closest('a');
-    const card=link?.closest('.project-row,.index-entry,.index-preview,.folio-panel');
+    const card=link?.closest('.project-row,.folio-panel');
     if(!card || link.classList.contains('paper-figure-link')) return;
     const destination=new URL(link.href);
     const projectId=destination.pathname.split('/').filter(Boolean).pop();
     if (!ids.has(projectId)) return;
-    const view=card.matches('.folio-panel')?'folio':card.matches('.project-row')?'gallery':'index';
-    const active=document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
-    const origin=[view,active,projectId].join('.');
-    const heading=card.querySelector('h2,h3,[data-index-select] strong');
+    const view=card.matches('.folio-panel')?'folio':'gallery';
+    const origin=[view,projectId].join('.');
+    const heading=card.querySelector('h2,h3');
     if (heading && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const rect=heading.getBoundingClientRect();
       if (rect.bottom>0 && rect.top<innerHeight) {
