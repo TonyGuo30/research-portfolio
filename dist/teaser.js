@@ -18,7 +18,7 @@ export function initializeTeasers() {
 
   function update(frame) {
     const state = states.get(frame);
-    const wanted = state.visible && !state.userPaused && (!reducedMotion.matches || state.userPlayed);
+    const wanted = state.visible && !frame.closest('[inert]') && !state.userPaused && (!reducedMotion.matches || state.userPlayed);
     if (wanted && state.video.paused) state.video.play().catch(() => render(frame));
     if (!wanted && !state.video.paused) state.video.pause();
   }
@@ -50,4 +50,5 @@ export function initializeTeasers() {
     if (observer) observer.observe(frame); else update(frame);
   }
   reducedMotion.addEventListener?.('change', () => frames.forEach(update));
+  document.addEventListener('portfolio:folio', () => frames.forEach(update));
 }

@@ -89,3 +89,8 @@ for (const publication of publications.filter(p => p.bibtex)) {
 }
 assert.ok(home.includes('class="hero-agenda"'), 'Missing research agenda');
 console.log('Verified local files, link previews, demo loops and full demos, citations, and the research agenda.');
+
+// Who the portfolio belongs to appears before the headline.
+assert.ok(home.indexOf('class="hero-kicker"') > -1 && home.indexOf('class="hero-kicker"') < home.indexOf('id="hero-title"'), 'Name and affiliation must precede the headline');
+assert.ok(!home.includes('class="hero-author"'), 'Name should appear once in the hero');
+console.log('Verified the name and affiliation lead the hero.');

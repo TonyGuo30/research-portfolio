@@ -30,7 +30,7 @@ npm run check
 - `dist/work-navigation.js`: returns readers to the folio panel or gallery card they came from.
 - `dist/teaser.js`: the silent demo loops (Parallax, VirT-Lab, EnactiveCanvas). They play only while visible, never autoplay with reduced motion, and always have a visible pause button.
 - `dist/index.html` and `dist/work/*/index.html`: generated output; edit the templates and run `npm run build`.
-- `dist/styles.css`: responsive screen layout.
+- `dist/styles.css`: responsive screen layout. Text sizes follow one scale (11 · 13 · 16 · 19 · 23 · 28 · 36 · 48px plus three responsive headline tiers, `--display-1` to `--display-3`); text colours meet WCAG AA (4.5:1) on the page backgrounds. Case-study blocks share one column set by `--gutter`.
 - `dist/assets/Tony_Guo_Resume.pdf`: the supplied CV, unchanged.
 - `dist/assets/*.webp`: manuscript figures at full resolution (WebP, quality 90).
 - `dist/assets/parallax-teaser.mp4`: a 30-second silent excerpt of `parallax-demo.mp4` (Grounding Loop at 2.5×, then a PDF highlight and the agent's reply at 3×).

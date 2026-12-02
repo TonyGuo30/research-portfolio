@@ -6,11 +6,16 @@ function animateIn(element) {
 function initializeFolio() {
   const buttons=[...document.querySelectorAll('[data-folio]')];
   const panels=[...document.querySelectorAll('[data-folio-panel]')];
-  function select(index){
+  // Panels share one grid cell so the folio keeps the tallest panel's height
+  // without reserved gaps; inactive panels are invisible and unfocusable.
+  document.querySelector('.folio-panels')?.classList.add('is-stacked');
+  function select(index,animate=true){
     buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-    panels.forEach((panel,i)=>{panel.hidden=i!==index;});
-    animateIn(panels[index]);
+    panels.forEach((panel,i)=>{panel.hidden=false;panel.inert=i!==index;panel.classList.toggle('is-inactive',i!==index);});
+    document.dispatchEvent(new CustomEvent('portfolio:folio'));
+    if(animate)animateIn(panels[index]);
   }
+  if(buttons.length) select(Math.max(0,buttons.findIndex(button=>button.getAttribute('aria-pressed')==='true')),false);
   buttons.forEach((button,i)=>{
     button.addEventListener('click',()=>select(i));
     button.addEventListener('keydown',event=>{
