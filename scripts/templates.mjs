@@ -1,6 +1,6 @@
 import { projects, publications } from '../dist/content.js';
 import { briefs } from './case-briefs.mjs';
-import { demoLoopVideo, demoVideoSection, evidenceVisual, leadFigure, manuscriptGallery } from './case-visuals.mjs';
+import { demoLoopVideo, demoVideoSection, evidenceVisual, leadFigure, manuscriptGallery, methodVisual } from './case-visuals.mjs';
 
 const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 // Collapsed sections read as labeled cards: what kind of material, its title, a
@@ -91,6 +91,7 @@ export function caseStudy(p) {
     <section class="case-chapter" id="case-contribution">
       <div class="chapter-heading"><p class="eyebrow">Research question &amp; method</p><h2>${p.question}</h2></div>
       <p class="study-prose">${p.contribution}</p>
+      ${methodVisual(p)}
       ${p.teaser ? leadFigure(p) : ''}
       ${manuscriptGallery(p,'method')}
       ${fold({cls:'method-notes', kind:'Method', title:brief.methodLabel, meta:`Study context and ${p.methods.length} steps`, body:`<div class="detail-body"><p>${p.context}</p><ol>${p.methods.map(([title,description])=>`<li><strong>${title}</strong><p>${description}</p></li>`).join('')}</ol></div>`})}

@@ -26,17 +26,20 @@ export function evidenceVisual(p){
       <thead><tr><th scope="col">Model</th><th scope="col">Correct family</th><th scope="col">Runnable specification</th></tr></thead>
       <tbody>${p.results.rows.map(([model, accuracy, coverage])=>`<tr><th scope="row">${model}</th>${[accuracy,coverage].map(value=>`<td><strong>${value}</strong><span aria-hidden="true"><i style="width:${value}"></i></span></td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
-  if (p.id==='hidden-in-plain-text') {
+  if (p.defenses) {
+    const {caption, rows} = p.defenses;
     return `<figure class="result-plate"><figcaption>Models following embedded instructions</figcaption>
-      <p class="chart-context">Macro-average across content types · 0–100%</p>
-      ${bar('Baseline',24.9)}${bar('Combined defenses',4.7)}
-      <p class="chart-note">95% confidence intervals: 20.3–29.2% at baseline and 3.5–6.3% with combined defenses. Source: Table 1.</p></figure>`;
+      <p class="chart-context">${caption}</p>
+      ${rows.map(([label, value], i) => bar(label, value).replace('class="data-bar"', `class="data-bar ${i ? 'is-defended' : 'is-baseline'}"`)).join('')}
+      <p class="chart-note">95% confidence intervals: ${rows.map(([label, , ci]) => `${label.toLowerCase()} ${ci}%`).join(', ')}.</p></figure>`;
   }
-  if (p.id==='consentdiff') {
-    return `<figure class="result-plate policy-plate"><figcaption>From a policy claim to an observable choice</figcaption>
-      <div class="policy-example"><div><h3>Policy promise</h3><p>A visitor can easily decline optional cookies.</p></div>
-      <div><h3>Interface check</h3><p>Look at the first consent banner.</p><div class="banner-example"><span>Reject all</span><span>Accept all</span></div></div></div>
-      <p class="chart-note">Illustrative claim and interface check. In the audit, the associated difference in alignment score was +0.12 (95% CI 0.11–0.13).</p></figure>`;
+  if (p.effects) {
+    const {caption, rows} = p.effects;
+    const max = 0.15;
+    return `<figure class="result-plate effect-plate"><figcaption>Interface features associated with alignment</figcaption>
+      <p class="chart-context">${caption}</p>
+      ${rows.map(([label, value, ci]) => `<div class="data-bar"><span>${label}</span><div class="bar-track" aria-hidden="true"><i style="--value:${(value/max*100).toFixed(1)}%"></i></div><strong>+${value.toFixed(2)}</strong></div>`).join('')}
+      <p class="chart-note">95% confidence intervals: ${rows.map(([label, , ci]) => `${label} ${ci}`).join('; ')}. Bars share a 0–0.15 axis.</p></figure>`;
   }
   return '';
 }
@@ -60,4 +63,15 @@ export function demoVideoSection(p) {
     </video>
     ${video.note ? `<p class="demo-decision"><strong>My design decision</strong> ${video.note}</p>` : ''}
   </section>`;
+}
+
+// Explanatory example that belongs with the method: what one claim-to-choice check looks like.
+export function methodVisual(p) {
+  if (p.id==='consentdiff') {
+    return `<figure class="result-plate policy-plate"><figcaption>From a policy claim to an observable choice</figcaption>
+      <div class="policy-example"><div><h3>Policy promise</h3><p>A visitor can easily decline optional cookies.</p></div>
+      <div><h3>Interface check</h3><p>Look at the first consent banner.</p><div class="banner-example"><span>Reject all</span><span>Accept all</span></div></div></div>
+      <p class="chart-note">Illustrative claim and interface check. In the audit, the associated difference in alignment score was +0.12 (95% CI 0.11–0.13).</p></figure>`;
+  }
+  return '';
 }

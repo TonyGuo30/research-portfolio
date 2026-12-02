@@ -113,3 +113,14 @@ assert.equal((home.match(/class="project-row is-compact"/g) || []).length, proje
 for (const theme of ['Shared context', 'Coordinated agents', 'Inspectable evidence']) assert.ok(featured.includes(theme) || home.includes(`/ ${theme}</p>`), `Missing theme label: ${theme}`);
 assert.ok(!home.includes('class="diagram-caption"'), 'Gallery thumbnails carry no captions');
 console.log('Verified gallery priority, compact cards, and theme labels.');
+
+// Published-paper results stay in the HTML: per-defense rates and interface effects.
+for (const project of projects.filter(p => p.defenses || p.effects)) {
+  const page = pages.find(([name]) => name === `work/${project.id}/index.html`)[1];
+  for (const [label, value, ci] of (project.defenses || project.effects).rows) {
+    const shown = project.defenses ? `${value.toFixed(1)}%` : `+${value.toFixed(2)}`;
+    assert.ok(page.includes(label) && page.includes(`<strong>${shown}</strong>`) && page.includes(ci), `Missing result: ${project.id} ${label}`);
+  }
+  for (const table of project.tables || []) for (const row of table.rows) assert.ok(page.includes(row[row.length - 1]), `Missing table value: ${project.id} ${row[0]}`);
+}
+console.log('Verified per-defense rates, interface effects, and their tables.');

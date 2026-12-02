@@ -727,3 +727,30 @@ html:not(.js-ready) .teaser-label{display:none}
 .project-row.is-compact .project-meta{margin-top:auto;padding-top:16px}
 @media(max-width:1000px){.project-more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.project-more-grid{grid-template-columns:1fr;gap:16px}.project-more{margin-top:32px}}
+
+/* Phones: shorter featured cards, and compact cards as thumbnail rows */
+@media(max-width:760px){
+  #project-list .project-featured .project-row{padding:10px;margin-bottom:14px}
+  .project-featured .project-visual{padding:10px 8px}
+  .project-featured .project-summary{padding:14px 6px 4px}
+  .project-featured .project-summary h3{font-size:30px;margin:8px 0 6px}
+  .project-featured .project-summary .subtitle{font-size:19px;line-height:1.35}
+  .project-featured .project-summary .summary{margin:10px 0 12px;font-size:16px;line-height:1.6}
+  .project-featured .card-cue{font-size:13px;gap:8px;min-height:0}
+  .project-featured .card-cue .arrow-icon{width:28px;height:28px;padding:7px}
+  .project-featured .project-meta{padding-top:10px;margin-top:10px}
+  #project-list .project-row.is-compact{flex-direction:row;align-items:center;gap:14px;padding:10px}
+  .project-row.is-compact .project-visual{flex:0 0 38%;aspect-ratio:4/3;padding:6px}
+  .project-row.is-compact .card-media-plain{padding:4px}
+  .project-row.is-compact .project-summary{padding:2px 4px 2px 0}
+  .project-row.is-compact .project-summary .eyebrow{font-size:11px}
+  .project-row.is-compact .project-summary h3{font-size:19px;margin:6px 0 4px;letter-spacing:-.01em}
+  .project-row.is-compact .subtitle{display:none}
+  .project-row.is-compact .project-meta{padding-top:4px;font-size:11px}
+  .project-more-grid{gap:10px}
+}
+/* Per-defense chart: the undefended baseline in green, every defended setting in purple */
+.result-plate .data-bar.is-baseline .bar-track i{background:#c9dc9a}
+.result-plate .data-bar.is-defended .bar-track i{background:#cdbde0}
+.effect-plate .data-bar .bar-track i{background:#c9dc9a}
+.manuscript-figure:only-child .manuscript-image img{max-height:460px}

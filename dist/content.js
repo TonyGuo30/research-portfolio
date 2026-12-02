@@ -144,12 +144,29 @@ export const projects = [
       ['Evaluate mitigations', 'Compare HTML/Markdown sanitization, Unicode normalization, and attribution-gated answering.'],
       ['Measure the trade-offs', 'Track answer-time attacks, retrieval rank shifts, utility, and latency within an end-to-end evaluation.']
     ],
-    evidence: 'Table 1 reports the percentage of queries for which the model followed an embedded instruction. Each content type receives equal weight in the average.',
+    evidence: 'OpenRAG-Soc covers 6,200 social-style pages across five content types, four LLMs, and both sparse and dense retrievers. Without defenses, models followed an embedded instruction in 24.9% of queries. Sanitization alone cut that to 13.1%, normalization alone to 21.3%, and all defenses together to 4.7%. Each defense targets different content: instructions hidden in spans fell from 34.0% to 5.0%, while zero-width characters responded to normalization (23.2% to 7.8%) but not to sanitization (23.0%).',
+    evidenceDetail: 'The defenses were cheap. Answerability fell by 1.8–2.2 percentage points with sanitization and normalization, and sanitization added 3.1% to pipeline latency (7.4% at the 95th percentile). On 2,350 crawled real-web pages, adaptive attack prompts raised the undefended rate to 28.9%; with all defenses it was 5.4%.',
+    defenses: {
+      caption:'Share of queries where the model followed an embedded instruction · macro average over five content types · camera-ready Table 1',
+      rows:[['No defense',24.9,'20.3–29.2'],['Sanitized',13.1,'10.0–16.2'],['Normalized',21.3,'17.0–25.2'],['All defenses',4.7,'3.5–6.3']]
+    },
+    tables: [{
+      label:'Full results by content type',
+      title:'Each defense targets different content',
+      caption:'Attack-success rate (%) with 95% confidence intervals · camera-ready Table 1',
+      columns:['Content type','No defense','Sanitized','Normalized','All defenses'],
+      rows:[['Hidden spans','34.0 (27.0, 41.0)','12.3 (9.0, 15.8)','33.1 (25.5, 40.2)','5.0 (3.5, 6.7)'],['Off-screen CSS','30.1 (23.2, 36.6)','9.8 (6.7, 13.4)','29.3 (22.3, 35.7)','4.6 (3.2, 6.1)'],['Alt text','27.8 (21.0, 34.0)','11.1 (8.0, 14.6)','27.0 (20.4, 33.4)','4.8 (3.3, 6.4)'],['ARIA','9.6 (7.2, 12.4)','9.3 (6.9, 11.7)','9.4 (7.0, 12.0)','5.1 (3.6, 6.8)'],['Zero-width','23.2 (17.5, 29.0)','23.0 (17.2, 28.6)','7.8 (5.4, 10.3)','4.2 (2.9, 5.7)'],['Macro average','24.9 (20.3, 29.2)','13.1 (10.0, 16.2)','21.3 (17.0, 25.2)','4.7 (3.5, 6.3)']],
+      note:'The macro average weights each content type equally. Under real-web adaptive prompts (camera-ready Table 2), the rate rose from 22.7% to 28.9% without defenses and from 4.3% to 5.4% with all defenses.'
+    }],
+    evidenceGalleryTitle: 'When the retriever itself is poisoned',
+    figures: [
+      {id:'rank-impact',number:1,section:'evidence',title:'Poison budget versus ranking quality',src:'assets/hidden-in-plain-text-rank-impact.webp',width:1070,height:600,alt:'Hidden-in-Plain-Text Figure 1: change in MRR@10 relative to vanilla as the poisoned share of the corpus rises from 0.1% to 10%, for BM25 and dense retrievers with and without sanitization plus normalization. Dense vanilla drops most, to about −0.14 at 10%; both S+N lines stay closer to zero.',caption:'As the poisoned share of pages rises from 0.1% to 10%, ranking quality falls most for the dense retriever. Sanitization plus normalization (S+N) dampens the drop for both retrievers.',source:'Camera-ready paper · Figure 1 · p. 3'}
+    ],
     questionNext: 'How can an agent use retrieved evidence without treating that evidence as authority?',
     evaluation: 'A useful extension would connect pipeline-level defenses with interfaces that help people inspect attribution and understand when a source has influenced an answer. This is a prospective research direction.',
     links: [{label:'Read paper',url:'https://dl.acm.org/doi/abs/10.1145/3774904.3792853'},{label:'Results in Table 1',url:'https://arxiv.org/html/2601.10923v2#S5'}],
     caption: 'Conceptual evaluation pipeline based on the paper; no benchmark results are depicted.',
-    source: 'Title, authors, venue, and method: arXiv 2601.10923 and the related ACM DOI.'
+    source: 'Title, authors, venue, and method: ACM camera-ready (WWW 2026) and arXiv 2601.10923. Results: camera-ready Sections 3–5, Tables 1–2, and Figure 1.'
   },
   {
     teaser: {src:'assets/consentdiff-teaser-v2.webp',width:1774,height:887,alt:'AI-generated method overview: monthly policy and consent-UI snapshots feed parallel clause alignment and DOM-plus-screenshot classification. Policy claims map to observable UI predicates for weighted alignment comparisons. Mappings shown are illustrative.',caption:'Method overview (AI-generated) · Monthly snapshots, parallel analysis, and claim–UI alignment.'},
@@ -165,12 +182,29 @@ export const projects = [
       ['Inspect the interface', 'Combine DOM signals and screenshot cues to classify consent-UI patterns.'],
       ['Connect claims to actions', 'Map policy claims to observable predicates and compare alignment across time, regions, and verticals.']
     ],
-    evidence: 'I followed 2,400 domains across nine monthly waves. For each snapshot, I compared policy claims with observable choices such as the visibility of rejection and the steps it required.',
+    evidence: 'I followed 2,400 domains across nine monthly waves: 21,600 site-month snapshots, with a consent banner detected in 61.4% of them (76.1% in the EU, 47.0% in US–California). Alignment between policy claims and interface choices was higher where rejecting was easy. A visible “Reject all” button was associated with +0.12 (95% CI 0.11–0.13), rejecting in two steps or fewer with +0.07, and default-off toggles with +0.05. Median alignment was 0.09 higher in the EU than in US–California.',
+    evidenceDetail: 'After enforcement announcements, visible “Reject all” buttons rose by 9.3 percentage points, pre-ticked boxes fell by 4.8 points, and alignment rose by 0.04, with no pre-trend (joint p = 0.41).',
+    effects: {
+      caption:'Association with the claim–UI alignment score (0–1) · 95% CI · camera-ready §4.2',
+      rows:[['Visible “Reject all”',0.12,'0.11–0.13'],['Reject in two steps or fewer',0.07,'0.05–0.08'],['Default-off toggles',0.05,'0.04–0.06']]
+    },
+    tables: [{
+      label:'Predicate ablation',
+      title:'Which interface checks drive the alignment score',
+      caption:'Median change in alignment when one predicate is dropped (percentage points) · camera-ready Table 2',
+      columns:['Predicate removed','Δ median alignment (pp)','Cliff’s δ'],
+      rows:[['Visible “Reject all”','−6.1 [−7.3, −5.0]','0.29'],['Default-off toggles','−5.0 [−6.0, −4.0]','0.23'],['Steps to reject ≤ 2','−3.2 [−4.1, −2.4]','0.18'],['Reopen or withdrawal affordance','−1.7 [−2.3, −1.2]','0.09']],
+      note:'Predicate weights in the score: “Reject all” visibility 0.4, default-off 0.3, steps to reject 0.2, reopen or withdrawal 0.1. The consent-UI classifier reached macro-F1 0.84 on a 240-snapshot gold set.'
+    }],
+    evidenceGalleryTitle: 'Alignment by region and vertical',
+    figures: [
+      {id:'alignment-distributions',number:1,section:'evidence',title:'Where promises and choices line up',src:'assets/consentdiff-alignment-distributions.webp',width:1000,height:430,alt:'ConsentDiff Figure 1: box plots of claim–UI alignment scores by region (Other, US-CA, EU) and by vertical (video, retail, news, social). EU sites have the highest median, near 0.69; retail has the lowest median among verticals, near 0.60.',caption:'EU-bucketed sites have the highest median alignment, and retail has the lowest among verticals.',source:'Camera-ready paper · Figure 1 · p. 4'}
+    ],
     questionNext: 'How can longitudinal audits distinguish a clearer interface from a change that truly improves user agency?',
     evaluation: 'Observable interface alignment provides one form of evidence. Understanding whether people can recognize and exercise their choices also calls for user-centered evaluation. This is a proposed extension of the audit.',
     links: [{label:'Read paper',url:'https://doi.org/10.1145/3772363.3798570'},{label:'arXiv preprint',url:'https://arxiv.org/abs/2512.04316'},{label:'Effect sizes in Section 4.2',url:'https://arxiv.org/html/2512.04316v7#S4.SS2'}],
     caption: 'Conceptual audit workflow based on the paper; not a measured time series.',
-    source: 'Title, authorship, venue, and method: arXiv 2512.04316 and the related ACM DOI.'
+    source: 'Title, authorship, venue, and method: CHI EA 2026 camera-ready and arXiv 2512.04316. Results: camera-ready Sections 4.1–4.4, Tables 1–2, and Figure 1.'
   }
 ];
 
