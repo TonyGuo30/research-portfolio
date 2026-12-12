@@ -154,3 +154,53 @@
   .hero .hero-copy {line-height:1.5}
   .folio-panel .folio-description h2 {font-size:24px}
 }
+
+/* Keep compact labels legible alongside the serif titles and paper figures. */
+:root {
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --muted:#384d43;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+.hero-copy,.folio-subtitle,.study-prose,.case-teaser p,.case-detail .detail-body,
+.manuscript-figure figcaption p,.viewer-caption {color:#293f36}
+.hero-agenda button.agenda-theme,.eyebrow,.project-summary .eyebrow,
+.project-row.is-compact .project-summary .eyebrow,.case-abstract dt,.case-metadata dt,
+.fold-kind,.hero-disciplines,.folio-count,.project-meta,.manuscript-source,.figure-zoom {
+  font:600 12px/1.5 var(--sans);
+  letter-spacing:.045em;
+}
+.hero-agenda button.agenda-theme {padding-right:3px;letter-spacing:.02em}
+.agenda-work,.case-editorial .case-metadata dd,.case-toc a,.folio-link,
+.manuscript-gallery-heading>span,.viewer-tools a,.viewer-tools button,
+.figure-dialog .viewer-caption,.chart-heading p,.chart-note,.evidence-caveat,
+.source-note,.data-bar,.results-section caption,.paired-metrics caption,
+.chart-context,.compare-head>span,.evidence-choice {
+  font:450 14px/1.55 var(--sans);
+}
+.viewer-tools .viewer-close {font-size:23px}
+.manuscript-figure figcaption p {font-size:15px}
+.folio-controls>span,.folio-controls button,.teaser-toggle,.teaser-label,
+.brand-name small,.chart-axis,.project-summary .project-meta {font-size:13px}
+.folio-controls button,.data-bar strong,.paired-metrics td strong {font-weight:600}
+.data-bar strong,.paired-metrics td strong {font-family:var(--sans);font-variant-numeric:tabular-nums}
+.case-abstract dt,.case-metadata dt,.hero-agenda button.agenda-theme {color:#294537}
+.case-abstract>div {grid-template-columns:8.6rem 1fr}
+.study-prose {font-size:17px;line-height:1.68}
+.case-editorial .case-heading h1,.hero h1 {letter-spacing:-.045em}
+.manuscript-figure:only-child .manuscript-image img {max-height:none}
+.manuscript-image img,.folio-image img,.viewer-plane img {image-rendering:auto}
+.folio-image:hover img {transform:none}
+@media(max-width:760px) {
+  .brand-name small,.case-toc a,.teaser-label,.hero-disciplines {font-size:12px}
+  .hero-disciplines {column-gap:6px;letter-spacing:0}
+  .study-prose {font-size:16px}
+  .figure-dialog .viewer-caption {max-height:92px;font-size:13px}
+  .case-editorial .case-metadata dd {font-size:14px}
+  .case-toc a {letter-spacing:-.015em}
+  .viewer-tools a,.viewer-tools button:not(.viewer-close) {font-size:13px}
+  .hero h1 {letter-spacing:-.055em}
+}
+@media(max-width:370px) {
+  .case-compact .case-toc {grid-template-columns:1fr 1fr .9fr 1.35fr}
+  .hero-disciplines {font-size:11px;column-gap:4px}
+}

@@ -36,7 +36,7 @@ const themeOf = id => agenda.find(([, , ids]) => ids.includes(id))[0];
 function projectVisual(p) {
   const media = p.image || p.teaser;
   if (!media) return diagram(p.id);
-  return `<div class="card-media card-media-plain"><img class="paper-figure" src="${media.src}" width="${media.width}" height="${media.height}" alt="${media.alt}" loading="lazy" decoding="async"></div>`;
+  return `<div class="card-media card-media-plain"><img class="paper-figure" src="${media.preview || media.src}" width="${media.width}" height="${media.height}" alt="${media.alt}" loading="lazy" decoding="async"></div>`;
 }
 
 function projectMetadata(p) {
@@ -65,7 +65,7 @@ const related = {
 export function caseStudy(p) {
   const [relatedId, connection] = related[p.id];
   const next = projects.find(project => project.id === relatedId);
-  const preview = next.image || next.teaser;
+  const nextFigure = next.image || next.teaser;
   const brief=briefs[p.id];
   return `<article class="case-study case-compact case-editorial" data-project="${p.id}">
     <a class="back-link" href="#project-${p.id}"><span aria-hidden="true">←</span> All work</a>
@@ -103,7 +103,7 @@ export function caseStudy(p) {
       const cites=publications.filter(pub=>pub.project===p.id && pub.bibtex);
       return `<section class="case-sources" id="case-sources" aria-labelledby="sources-title"><h2 id="sources-title" class="eyebrow">Paper &amp; sources</h2>${links.length?`<div class="evidence-links">${links.map(l=>external(l.url,l.label)).join('')}</div>`:''}<p class="source-note">${p.source}</p>${cites.length?fold({cls:'cite-detail', kind:'Cite', title:'BibTeX', meta:`${cites.length} record${cites.length===1?'':'s'} to copy`, body:cites.map(citeBlock).join('')}):''}</section>`;
     })()}
-    <nav class="case-navigation" aria-label="Related work"><a class="next-project-link" href="work/${next.id}/"><img src="${preview.src}" alt="" width="${preview.width}" height="${preview.height}" loading="lazy"><span class="related-copy"><span class="eyebrow">Related work</span><strong>${next.title}</strong><span class="next-project-subtitle">${connection}</span></span><span class="next-project-arrow" aria-hidden="true">↗</span></a></nav>
+    <nav class="case-navigation" aria-label="Related work"><a class="next-project-link" href="work/${next.id}/"><img src="${nextFigure.preview || nextFigure.src}" alt="" width="${nextFigure.width}" height="${nextFigure.height}" loading="lazy"><span class="related-copy"><span class="eyebrow">Related work</span><strong>${next.title}</strong><span class="next-project-subtitle">${connection}</span></span><span class="next-project-arrow" aria-hidden="true">↗</span></a></nav>
   </article>`.replace(/^[ \t]+$/gm, '');
 }
 

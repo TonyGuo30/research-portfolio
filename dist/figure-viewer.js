@@ -7,7 +7,7 @@ const regions = {
   'enactivecanvas': [['Selected notes',19,25,28],['Canvas',48,49,39],['AI context',86,78,23]],
   'design-space': [['Scale',10,23,21],['Distance',50,23,21],['Connection',10,75,21],['Layers',50,75,21]],
   'interaction-features': [['Intent',15,15,25],['Divergence',42,50,23],['Convergence',65,50,24]],
-  'participant-canvases': [['A · Branches',24,26,24],['B · Idea groups',63,28,30],['B · Connections',76,71,28]],
+  'participant-canvases': [['A · Branches',23,27,24],['B · Idea groups',67,35,30],['B · Connections',76,71,28]],
   'virt-lab': [['Scenario',15,50,29],['Agent environment',51,54,40],['Outcomes',86,61,30]],
   'ground-truth': [['Communication',11,52,24],['Coordination',28,52,22],['Team success',94,52,23]],
   'prediction-to-execution': [['Inputs',16,50,33],['Formalization',49,52,36],['Evaluation',84,50,34]],
@@ -74,9 +74,13 @@ export function initializeViewer(project) {
     cancelAnimationFrame(frame);
     active = index;
     const fitted = index === null;
-    const fit = Math.min(stage.clientWidth-12, (stage.clientHeight-12)*media.width/media.height);
+    const fit = Math.min(media.width, stage.clientWidth-12, (stage.clientHeight-12)*media.width/media.height);
     const [,x,y,span] = regions[current]?.[index] || ['',50,50,44];
-    const width = fitted ? fit : Math.max(fit*1.4, Math.min(stage.clientWidth*100/span,media.width*2.7));
+    // Keep thin lettering close to its source resolution, including on dense screens.
+    const limit = Math.max(fit * 1.2, media.width);
+    const detailWidth = current === 'participant-canvases' && index >= 0 ? 2400 : 0;
+    const target = Math.max(stage.clientWidth * 100 / span, detailWidth);
+    const width = Math.round(fitted ? fit : Math.min(target, limit));
     const fromWidth = plane.offsetWidth;
     const fromX = fromWidth > stage.clientWidth ? (stage.scrollLeft + stage.clientWidth/2)/fromWidth : .5;
     const fromY = plane.offsetHeight > stage.clientHeight ? (stage.scrollTop + stage.clientHeight/2)/plane.offsetHeight : .5;

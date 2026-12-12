@@ -1,8 +1,8 @@
-import { initializeWorkNavigation } from './work-navigation.js?v=research1';
-import { initializeArchive } from './archive.js?v=research1';
-import { projects } from './content.js?v=research1';
-import { initializeInteractions } from './interactions.js?v=research1';
-import { initializeTeasers } from './teaser.js?v=research1';
+import { initializeWorkNavigation } from './work-navigation.js?v=research2';
+import { initializeArchive } from './archive.js?v=research2';
+import { projects } from './content.js?v=research2';
+import { initializeInteractions } from './interactions.js?v=research2';
+import { initializeTeasers } from './teaser.js?v=research2';
 
 // Preserve previously shared hash routes. Project content itself is now HTML.
 const legacy=location.hash.match(/^#work\/([^/]+)(?:\/(question|contribution|evidence|next))?$/);

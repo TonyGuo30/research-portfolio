@@ -1,5 +1,5 @@
 // Progressive interactions. Content and primary navigation remain ordinary HTML.
-import { initializeViewer } from './figure-viewer.js';
+import { initializeViewer } from './figure-viewer.js?v=2';
 import { initializeEvidence } from './evidence.js';
 import { addScrubbers } from './scrub.js';
 let progress;
