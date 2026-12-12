@@ -205,7 +205,7 @@
   .hero-disciplines {font-size:11px;column-gap:4px}
 }
 
-/* Paper stack, chapter ticks and project previews. */
+/* Paper stack and project previews. */
 .folio-panels {touch-action:pan-y pinch-zoom}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .folio-stack:hover .sheet-one {transform:rotate(calc(6deg + var(--lean,0deg))) translate(12px,calc(7px + var(--lift,0px)))}
@@ -218,26 +218,18 @@
   .folio-controls button:hover {transform:none}
 }
 .folio-controls button {position:relative}
-.reading-chapters {box-shadow:inset 0 1px #72865a40;position:fixed;inset:0 0 auto;height:3px;z-index:31;pointer-events:none}
-.reading-chapters a {position:absolute;top:0;translate:-50% 0;width:32px;height:16px;pointer-events:auto}
-.reading-chapters a::before {content:'';display:block;width:6px;height:6px;border-radius:0 0 4px 4px;margin:auto;background:#7c895e}
-.reading-chapters a:is(:hover,:focus-visible)::before {height:11px;background:var(--ink)}
-.reading-chapters a::after,.folio-controls button::after {
-  content:attr(data-title);position:absolute;z-index:5;left:50%;translate:calc(-50% + var(--shift,0px)) 0;
+.folio-controls button::after {
+  content:attr(data-title);position:absolute;z-index:5;left:50%;translate:-50% 0;
   width:max-content;max-width:210px;pointer-events:none;visibility:hidden;opacity:0;
   border:1px solid #d8cce1;border-radius:6px;padding:7px 12px;background:#f4eff9;color:#432f56;
   font:500 14px/1.35 var(--sans);text-align:center;box-shadow:0 4px 13px #22163610;
 }
-.reading-chapters a::after {top:17px;max-width:160px}
 .folio-controls button::after {bottom:calc(100% + 6px)}
 .folio-controls button:nth-last-child(-n+2)::after {left:auto;right:-12px;translate:0}
 .folio-controls button:nth-child(-n+2)::after {left:-12px;translate:0}
-[data-folio]:focus-visible::after,.reading-chapters a:focus-visible::after {opacity:1;visibility:visible}
+[data-folio]:focus-visible::after {opacity:1;visibility:visible}
 @media (hover:hover) {
-  .folio-controls button:hover::after,.reading-chapters a:hover::after {opacity:1;visibility:visible}
-}
-@media (pointer:coarse) {
-  .reading-chapters a {height:24px}
+  .folio-controls button:hover::after {opacity:1;visibility:visible}
 }
 
 /* Inline references retain the surrounding text's metrics. */
@@ -251,40 +243,6 @@
 .evidence-phrase:is(:hover,:focus-visible) {background:#dfd1eb;color:#36284a;text-decoration-style:solid}
 @media (prefers-reduced-motion:no-preference) {
   .profile-bars>div+div:not([hidden]) i {animation:bar-appear .45s var(--ease)}
-  .evidence-phrase,.story-toggle button {transition:background-color .18s}
-  .folio-controls button::after,.reading-chapters a::after {transition:opacity .15s}
-}
-
-/* Two cases, one question. Reserve the taller paragraph to avoid jumping. */
-.case-editorial .case-navigation.story {border-top:1px solid var(--line);padding-top:25px}
-.story-header,.story .next-project-link {display:flex;align-items:center;justify-content:space-between;gap:12px}
-.story-toggle:not([hidden]) {display:flex;gap:2px;padding:3px;border-radius:30px;background:#e9e8df}
-.story-toggle button {border:0;border-radius:25px;background:transparent;padding:9px 18px;font:500 14px/1.35 var(--sans);min-height:40px}
-.story-toggle button[aria-pressed=true] {background:var(--surface);box-shadow:0 1px 5px #2222}
-.story h2 {font:clamp(30px,3.3vw,48px)/1.09 var(--serif);letter-spacing:-.036em;max-width:32ch;margin:16px 0 28px;text-wrap:balance}
-.story-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,32px)}
-.story-column {display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:10px;min-width:0}
-.story-art {background:#e6ebdb;padding:clamp(12px,1.4vw,22px);border-radius:6px;margin-bottom:6px}
-.story-column+div .story-art {background:var(--lilac)}
-.story-art img {display:block;width:100%;height:auto;aspect-ratio:2.5;object-fit:contain;background:white;border-radius:3px}
-.story-byline {color:var(--muted);font:13px/1.4 var(--mono);overflow-wrap:anywhere}
-.story h3 {font:clamp(26px,2.45vw,38px)/1.08 var(--serif);letter-spacing:-.035em}
-.story-copy {display:grid;align-items:start}
-.story-copy p {grid-area:1/1;margin:0;font:16px/1.55 var(--sans);max-width:46ch;text-wrap:pretty}
-.story-copy p[hidden] {display:block;visibility:hidden}
-.story .next-project-link {margin-top:24px;padding:20px 0;justify-content:flex-end;font-size:14px}
-.story .next-project-link strong {font:clamp(22px,2.25vw,32px)/1.15 var(--serif);letter-spacing:-.025em;text-align:right}
-.story .next-project-link>span {margin-right:auto;flex:none}
-.story .next-project-link:hover strong {text-decoration:underline;text-decoration-thickness:1px}
-#compare-work {scroll-margin-top:60px}
-@media (max-width:620px) {
-  .story-header {gap:5px;flex-wrap:wrap}
-  .story-toggle button {padding:8px 10px;font-size:13px}
-  .story h2 {font-size:27px;margin:14px 0 20px}
-  .story-art {padding:6px;margin-bottom:0}
-  .story-art img {aspect-ratio:1.7}
-  .story-byline {font:12px/1.4 var(--sans)}
-  .story h3 {font-size:22px;overflow-wrap:anywhere}
-  .story-copy p {font-size:14px;line-height:1.5}
-  .story .next-project-link {margin-top:18px}
+  .evidence-phrase {transition:background-color .18s}
+  .folio-controls button::after {transition:opacity .15s}
 }

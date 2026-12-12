@@ -131,7 +131,7 @@ const nextById = new Map();
 for (const project of projects) {
   const page = await readFile(new URL(`work/${project.id}/index.html`,root),'utf8');
   const next = page.match(/class="next-project-link" href="work\/([^/]+)\/"/)?.[1];
-  assert.equal((page.match(/class="story-column"/g) || []).length, 2);
+  assert.ok(page.includes('class="related-copy"'), `Missing related project: ${project.id}`);
   nextById.set(project.id, next);
   for (const [part, text] of [['overview',briefs[project.id].takeaway],['evidence',project.evidence]]) {
     let cursor = 0;
@@ -155,4 +155,4 @@ while (nextById.has(id) && !visited.has(id)) {
 }
 assert.equal(visited.size,projects.length);
 assert.equal(id,projects[0].id);
-console.log('Verified inline references and a complete cycle of paired research stories.');
+console.log('Verified inline references and related project links.');

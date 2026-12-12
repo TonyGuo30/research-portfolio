@@ -97,19 +97,3 @@ export function initializeNarrative(project, openDetail) {
     sync();
   }
 }
-
-export function initializeStory() {
-  const controls = document.querySelector('.story-toggle');
-  if (!controls) return;
-  const columns = document.querySelectorAll('.story-copy');
-  controls.hidden = false;
-  [...controls.children].forEach((button,i) => button.addEventListener('click', () => {
-    if (button.matches('[aria-pressed=true]')) return;
-    for (const item of controls.children) item.setAttribute('aria-pressed',String(button === item));
-    columns.forEach((column,index) => {
-      for (const p of column.children) p.hidden = p !== column.children[i];
-      if (!reduced()) column.children[i].animate([{opacity:0, transform:'translateY(6px)'},{opacity:1,transform:'none'}],
-        {duration:300,delay:index*50,fill:'backwards',easing:'ease-out'});
-    });
-  }));
-}
