@@ -54,6 +54,7 @@ export function demoLoopVideo(loop, label='System demo · silent loop') {
 export function demoVideoSection(p) {
   const video = p.demoVideo;
   if (!video) return '';
+  const checkpoint = p.figures?.find(figure => figure.id === 'demo-checkpoint');
   return `<section id="demo-video" class="demo-video demo-video-standalone" aria-labelledby="demo-video-title">
     <p class="eyebrow">System demo</p>
     <h3 id="demo-video-title">${video.title}</h3>
@@ -62,6 +63,7 @@ export function demoVideoSection(p) {
       <a href="${video.src}">Open the demo video</a>
     </video>
     ${video.note ? `<p class="demo-decision"><strong>My design decision</strong> ${video.note}</p>` : ''}
+    ${checkpoint ? `<p class="checkpoint">The annotation checkpoint lists <a class="paper-figure-link" data-project="parallax" data-figure="demo-checkpoint" data-focus="0" href="${checkpoint.src}">P004</a> with <a class="paper-figure-link" data-project="parallax" data-figure="demo-checkpoint" data-focus="1" href="${checkpoint.src}">seven highlights</a> across four pages.</p>` : ''}
   </section>`;
 }
 

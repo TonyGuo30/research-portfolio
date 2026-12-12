@@ -1,5 +1,7 @@
 // Progressive interactions. Content and primary navigation remain ordinary HTML.
-let projectData = [];
+import { initializeViewer } from './figure-viewer.js';
+import { initializeEvidence } from './evidence.js';
+import { addScrubbers } from './scrub.js';
 let progress;
 let readingFrame = 0;
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,77 +39,8 @@ export function refreshReading() {
   });
 }
 
-function initializeViewer() {
-  const dialog = document.createElement('dialog');
-  dialog.className = 'figure-dialog';
-  dialog.setAttribute('aria-labelledby', 'viewer-title');
-  dialog.innerHTML = `<div class="viewer-header"><h2 id="viewer-title"></h2><div class="viewer-tools"><button class="viewer-zoom" type="button" aria-pressed="false">Zoom in</button><a class="viewer-original" target="_blank" rel="noopener noreferrer">Open original ↗</a><button class="viewer-close" type="button" aria-label="Close figure" autofocus>×</button></div></div><p class="viewer-hint" id="viewer-hint">Zoom in to inspect the figure.</p><div class="viewer-stage" tabindex="0" aria-label="Figure viewing area" aria-describedby="viewer-hint"><img alt="" draggable="false"></div><p class="viewer-caption"></p>`;
-  document.body.append(dialog);
-  const stage = dialog.querySelector('.viewer-stage');
-  const img = stage.querySelector('img');
-  const zoom = dialog.querySelector('.viewer-zoom');
-  let trigger;
-  function setZoom(expanded) {
-    stage.classList.toggle('is-zoomed', expanded);
-    img.style.setProperty('--zoom-width', `${Math.max(img.naturalWidth, stage.clientWidth * 1.7)}px`);
-    zoom.setAttribute('aria-pressed', String(expanded));
-    zoom.textContent = expanded ? 'Fit to view' : 'Zoom in';
-    dialog.querySelector('.viewer-hint').textContent = expanded ? 'Scroll or drag to explore. Use Fit to view to see the whole figure.' : 'Zoom in to inspect the figure.';
-    stage.scrollTo(0, 0);
-  }
-  document.addEventListener('click', event => {
-    const link = event.target.closest('.paper-figure-link');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const project = projectData.find(item => item.id === link.dataset.project);
-    const supplemental=link.dataset.figure ? project?.figures?.find(figure=>figure.id===link.dataset.figure) : null;
-    const media=link.dataset.figure ? supplemental : project?.image || project?.teaser;
-    if (!media || !dialog.showModal) return;
-    event.preventDefault();
-    trigger = link;
-    let label = project.image ? 'Figure 1' : 'Conceptual teaser';
-    if (supplemental) {
-      label = `Figure ${supplemental.number}: ${supplemental.title}`;
-    }
-    dialog.querySelector('#viewer-title').textContent = `${project.title} · ${label}`;
-    dialog.querySelector('.viewer-caption').textContent = supplemental ? `${supplemental.source} · ${supplemental.caption}` : media.caption || project.caption;
-    dialog.querySelector('.viewer-original').href = media.src;
-    img.src = media.src;
-    img.alt = media.alt;
-    setZoom(false);
-    dialog.showModal();
-  });
-  zoom.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
-  // Touch uses native scrolling; mouse dragging pans without unexpectedly
-  // toggling the zoom when a reader tries to inspect a detail.
-  let drag;
-  stage.addEventListener('pointerdown', event => {
-    if(event.pointerType !== 'mouse' || event.button !== 0 || !stage.classList.contains('is-zoomed')) return;
-    drag={x:event.clientX,y:event.clientY,left:stage.scrollLeft,top:stage.scrollTop};
-    stage.setPointerCapture(event.pointerId);
-    stage.classList.add('is-dragging');
-    event.preventDefault();
-  });
-  stage.addEventListener('pointermove', event => {
-    if(!drag) return;
-    stage.scrollLeft=drag.left+drag.x-event.clientX;
-    stage.scrollTop=drag.top+drag.y-event.clientY;
-  });
-  const endDrag=()=>{drag=null;stage.classList.remove('is-dragging');};
-  stage.addEventListener('pointerup',endDrag);
-  stage.addEventListener('pointercancel',endDrag);
-  stage.addEventListener('lostpointercapture',endDrag);
-  dialog.querySelector('.viewer-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
-  dialog.addEventListener('close', () => trigger?.isConnected && trigger.focus({preventScroll: true}));
-  addEventListener('hashchange', () => { if (dialog.open) dialog.close(); });
-}
-
 export function initializeInteractions(projects) {
-  projectData = projects;
+
   progress = document.createElement('div');
   progress.className = 'reading-progress';
   progress.setAttribute('aria-hidden', 'true');
@@ -139,9 +72,35 @@ export function initializeInteractions(projects) {
     });
   });
   document.querySelectorAll('.case-detail').forEach(detail=>detail.addEventListener('toggle',refreshReading));
-  initializeViewer();
+  const study = document.querySelector('.case-study');
+  if (study) {
+    const project = projects.find(item => item.id === study.dataset.project);
+    initializeViewer(project);
+    initializeEvidence(project);
+  }
+  addScrubbers();
   addEventListener('scroll', refreshReading, {passive:true});
   addEventListener('resize', refreshReading, {passive:true});
   addEventListener('hashchange', refreshReading);
   refreshReading();
 }
+
+// The preview uses the same author and title text as the expanded citation.
+for (const summary of document.querySelectorAll('.publication summary')) {
+  const detail = summary.parentElement;
+  const tip = document.createElement('span');
+  tip.className = 'citation-preview';
+  tip.setAttribute('aria-hidden','true');
+  for (const selector of ['.publication-subtitle','.publication-authors']) {
+    const line = document.createElement('span');
+    line.textContent = detail.querySelector(selector).textContent;
+    tip.append(line);
+  }
+  summary.append(tip);
+  for (const type of ['mouseenter','focus']) summary.addEventListener(type, () => tip.hidden = false);
+}
+
+document.addEventListener('keydown',event => {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll('.citation-preview').forEach(tip => tip.hidden = true);
+});

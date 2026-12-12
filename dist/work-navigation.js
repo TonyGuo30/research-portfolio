@@ -8,6 +8,37 @@ export function initializeWorkNavigation(projects) {
   const [layout, id] = [parts[0], parts[parts.length - 1]];
   const valid = ids.has(id) && ['folio','gallery'].includes(layout);
   const study = document.querySelector('.case-study');
+  function markSharedElements(container) {
+    if (!container) return;
+    const title = container.querySelector('h1,h2,h3');
+    const media = container.querySelector('.card-media,.folio-image,.case-teaser .teaser-frame,.lead-figure-paper');
+    if (title) title.style.viewTransitionName = 'project-title';
+    if (media) media.style.viewTransitionName = 'project-art';
+  }
+
+  function originElement(origin) {
+    const [view,projectId] = origin.split('.');
+    if (!ids.has(projectId)) return;
+    return view === 'folio' ? document.querySelector(`.folio-panel[data-project="${projectId}"]`) :
+      document.getElementById('project-'+projectId);
+  }
+  // Match only the originating project. Clear names after a history traversal.
+  addEventListener('pageswap',event => {
+    if (!event.viewTransition) return;
+    const origin = history.state?.fromWork || encoded;
+    if (!origin) return;
+    markSharedElements(study || originElement(origin));
+    event.viewTransition.finished.then(clearNames,clearNames);
+  });
+  function clearNames() {
+    document.querySelectorAll('[style*="view-transition-name"]').forEach(el => el.style.viewTransitionName = '');
+  }
+  addEventListener('pagereveal',event => {
+    if (!event.viewTransition || !valid) return;
+    if (!study) restore();
+    markSharedElements(study || originElement(encoded));
+    event.viewTransition.finished.then(clearNames,clearNames);
+  });
   if (!study && page.searchParams.has('fromWork')) {
     page.searchParams.delete('fromWork');
     history.replaceState({...history.state,fromWork:valid ? encoded : null},'',page);
@@ -31,20 +62,6 @@ export function initializeWorkNavigation(projects) {
     const next = new URL(related.href);
     next.searchParams.set('fromWork',encoded);
     related.href=next.href;
-    // Animate only the title, and only on the first arrival from a visible card.
-    try {
-      const saved = JSON.parse(sessionStorage.getItem('portfolio-title'));
-      sessionStorage.removeItem('portfolio-title');
-      if (saved?.id===study.dataset.project && Date.now()-saved.time<5000 &&
-          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const heading=study.querySelector('h1');
-        const rect=heading.getBoundingClientRect();
-        heading.animate([
-          {transformOrigin:'left center',transform:`translate(${saved.x-rect.left}px,${saved.y-rect.top}px) scale(${saved.size/parseFloat(getComputedStyle(heading).fontSize)})`,opacity:.6},
-          {transformOrigin:'left center',transform:'none',opacity:1}
-        ],{duration:240,easing:'cubic-bezier(.2,.7,.2,1)'});
-      }
-    } catch { /* Navigation also works when browser storage is unavailable. */ }
     return;
   }
 
@@ -59,11 +76,18 @@ export function initializeWorkNavigation(projects) {
       target=panel.querySelector('h2 a');
     }
     target.focus({preventScroll:true});
+    try {
+      const position = JSON.parse(sessionStorage.getItem('portfolio-position'));
+      if (position?.origin === encoded && position.width === innerWidth) {
+        scrollTo({top:position.top,behavior:'instant'});
+        return;
+      }
+    } catch { /* Center the link when storage is unavailable. */ }
     target.scrollIntoView({block:'center',behavior:'instant'});
   }
   // pageshow follows native fragment scrolling for explicit return links.
   addEventListener('pageshow',event=>{
-    if (!event.persisted) requestAnimationFrame(restore);
+    if (!event.persisted && valid) requestAnimationFrame(restore);
   });
 
   document.addEventListener('click',event=>{
@@ -75,17 +99,9 @@ export function initializeWorkNavigation(projects) {
     if (!ids.has(projectId)) return;
     const view=card.matches('.folio-panel')?'folio':'gallery';
     const origin=[view,projectId].join('.');
-    const heading=card.querySelector('h2,h3');
-    if (heading && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const rect=heading.getBoundingClientRect();
-      if (rect.bottom>0 && rect.top<innerHeight) {
-        try {
-          sessionStorage.setItem('portfolio-title',JSON.stringify({
-            id:projectId,x:rect.left,y:rect.top,size:parseFloat(getComputedStyle(heading).fontSize),time:Date.now()
-          }));
-        } catch { /* Title motion is optional. */ }
-      }
-    }
+    try {
+      sessionStorage.setItem('portfolio-position',JSON.stringify({origin,top:scrollY,width:innerWidth}));
+    } catch { /* Plain card navigation remains available. */ }
     destination.searchParams.set('fromWork',origin);
     // Keep the plain link as the fallback, including for copied links.
     link.href=destination.href;
