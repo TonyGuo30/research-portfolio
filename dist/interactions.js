@@ -1,6 +1,7 @@
+import { initializeNarrative, initializeStory } from './narrative.js?v=1';
 // Progressive interactions. Content and primary navigation remain ordinary HTML.
-import { initializeViewer } from './figure-viewer.js?v=2';
-import { initializeEvidence } from './evidence.js';
+import { initializeViewer } from './figure-viewer.js?v=stories1';
+import { initializeEvidence } from './evidence.js?v=stories1';
 import { addScrubbers } from './scrub.js';
 let progress;
 let readingFrame = 0;
@@ -75,10 +76,13 @@ export function initializeInteractions(projects) {
   const study = document.querySelector('.case-study');
   if (study) {
     const project = projects.find(item => item.id === study.dataset.project);
-    initializeViewer(project);
+    const openDetail = initializeViewer(project);
     initializeEvidence(project);
+    initializeNarrative(project,openDetail);
+    initializeStory();
   }
   addScrubbers();
+  addChapterMarkers(study);
   addEventListener('scroll', refreshReading, {passive:true});
   addEventListener('resize', refreshReading, {passive:true});
   addEventListener('hashchange', refreshReading);
@@ -104,3 +108,44 @@ document.addEventListener('keydown',event => {
   if (event.key !== 'Escape') return;
   document.querySelectorAll('.citation-preview').forEach(tip => tip.hidden = true);
 });
+
+// Anchor each tick at the actual landing position, including sticky offsets.
+function addChapterMarkers(study) {
+  const chapters = study ?
+    [...document.querySelectorAll('.case-toc a')].map(link => [link.dataset.section,link.textContent]).concat([['compare-work','Related work']]) :
+    [['hero-title','Overview'],['selected-work','Selected work'],['writing','Selected writing'],['background','Background']];
+  const nav = document.createElement('nav');
+  nav.className = 'reading-chapters';
+  nav.setAttribute('aria-label','Reading progress');
+  const markers = chapters.map(([id,label]) => {
+    const link = document.createElement('a');
+    const url = new URL(location.href);
+    if (!study) url.searchParams.delete('fromWork');
+    url.hash = id;
+    link.href = url.href;
+    link.setAttribute('aria-label',label);
+    link.dataset.title = label;
+    nav.append(link);
+    return [link, document.getElementById(id)];
+  });
+  progress.after(nav);
+  function position() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    nav.hidden = max <= 0;
+    if (nav.hidden) return;
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    let previous = -Infinity;
+    for (const [link,section] of markers) {
+      const landing = section.getBoundingClientRect().top + scrollY - padding - (parseFloat(getComputedStyle(section).scrollMarginTop) || 0);
+      const x = Math.min(innerWidth - 18, Math.max(18, landing/max*innerWidth));
+      link.hidden = x - previous < 36;
+      if (link.hidden) continue;
+      link.style.left = x+'px';
+      link.style.setProperty('--shift',Math.min(innerWidth-90,Math.max(90,x))-x+'px');
+      previous = x;
+    }
+  }
+  position();
+  addEventListener('resize',position);
+  if (window.ResizeObserver) new ResizeObserver(position).observe(document.body);
+}

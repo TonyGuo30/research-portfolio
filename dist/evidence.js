@@ -93,7 +93,15 @@ function usability(section) {
   note.className = 'compare-note';
   note.setAttribute('aria-live','polite');
   const switchTo = index => {
+    const previous = panels.find(panel => !panel.hidden);
     panels.forEach((panel,i) => panel.hidden = i !== index);
+    if (previous !== panels[index] && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const before = previous.querySelectorAll('.bar-track i');
+      panels[index].querySelectorAll('.bar-track i').forEach((bar,i) => {
+        bar.animate([{width:before[i].style.getPropertyValue('--value')}, {width:bar.style.getPropertyValue('--value')}],
+          {duration:460,easing:'cubic-bezier(.2,.7,.2,1)'});
+      });
+    }
     const [a,b] = [...panels[index].querySelectorAll('strong')].map(item => Number(item.textContent));
     note.textContent = `Parallax scored ${(a-b).toFixed(2)} points higher on average in this cohort.`;
   };

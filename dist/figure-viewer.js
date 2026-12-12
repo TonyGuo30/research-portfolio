@@ -189,4 +189,8 @@ export function initializeViewer(project) {
     trigger?.focus({preventScroll:true});
   });
   addEventListener('hashchange', () => dialog.close());
+  return (id, point, source) => {
+    trigger = source;
+    show(id, point);
+  };
 }

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { projects } from '../dist/content.js';
+import { phrases } from '../dist/narrative.js';
 import { briefs } from './case-briefs.mjs';
 
 // Verify the HTTP documents contain the research before any browser JS runs.
@@ -124,3 +125,34 @@ for (const project of projects.filter(p => p.defenses || p.effects)) {
   for (const table of project.tables || []) for (const row of table.rows) assert.ok(page.includes(row[row.length - 1]), `Missing table value: ${project.id} ${row[0]}`);
 }
 console.log('Verified per-defense rates, interface effects, and their tables.');
+
+// These links are enhanced in reading order. Catch copy edits that orphan a link.
+const nextById = new Map();
+for (const project of projects) {
+  const page = await readFile(new URL(`work/${project.id}/index.html`,root),'utf8');
+  const next = page.match(/class="next-project-link" href="work\/([^/]+)\/"/)?.[1];
+  assert.equal((page.match(/class="story-column"/g) || []).length, 2);
+  nextById.set(project.id, next);
+  for (const [part, text] of [['overview',briefs[project.id].takeaway],['evidence',project.evidence]]) {
+    let cursor = 0;
+    for (const [phrase, target] of Object.entries(phrases[project.id][part])) {
+      const offset = text.indexOf(phrase,cursor);
+      assert.ok(offset >= 0, `Missing linked phrase in ${project.id}: ${phrase}`);
+      cursor = offset + phrase.length;
+      if (Array.isArray(target)) assert.ok(project.figures.some(f=>f.id === target[0]));
+      else {
+        const data = project.results || project.ablation || project.effects || project.tables?.[0];
+        assert.ok(target >= 0 && target < (project.id==='parallax' ? 2 : data.rows.length));
+      }
+    }
+  }
+}
+const visited = new Set();
+let id = projects[0].id;
+while (nextById.has(id) && !visited.has(id)) {
+  visited.add(id);
+  id = nextById.get(id);
+}
+assert.equal(visited.size,projects.length);
+assert.equal(id,projects[0].id);
+console.log('Verified inline references and a complete cycle of paired research stories.');

@@ -72,7 +72,7 @@ export const projects = [
       ['Translate spatial actions into AI requests', 'The Python/Flask backend combines operation-specific prompts with note content, intent, and spatial parameters. Direction and distance encode the perspective and degree of an idea variation.'],
       ['Make context part of the interaction', 'Visible notes or an explicit selection supply context for generation. Separate operations support divergence, convergence, merging, question answering, and reflection; generated text returns to the canvas as notes or responses.']
     ],
-    evidence: 'The team compared the canvas with chat in a lab study with 23 participants. Three expert designers also used it over two weeks. The participant canvases below show how people branched, grouped, and revisited ideas.',
+    evidence: 'The team compared the canvas with chat in a lab study with 23 participants. Three expert designers also used it over two weeks. The participant canvases show how people branched, grouped, and connected ideas.',
     evidenceDetail: 'Participants rated ChatGPT higher for immersion and for whether the result was worth the effort.',
     questionNext: 'How can a spatial workspace help people move from expanding ideas to a coherent outcome?',
     evaluation: 'A next design iteration could connect spatial exploration to focused synthesis while preserving unfinished branches and user ownership. Evaluating longer-term use would help distinguish first-use friction from sustained benefits; the existing study does not isolate spatial interaction from other system differences.',

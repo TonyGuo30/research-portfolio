@@ -1,3 +1,4 @@
+import { story } from './stories.mjs';
 import { projects, publications } from '../dist/content.js';
 import { briefs } from './case-briefs.mjs';
 import { demoLoopVideo, demoVideoSection, evidenceVisual, leadFigure, manuscriptGallery, methodVisual } from './case-visuals.mjs';
@@ -53,19 +54,7 @@ function projectRow(p) {
   return `<article class="project-row" id="project-${p.id}"><figure class="project-visual">${projectVisual(p)}</figure><div class="project-summary"><p class="eyebrow">${p.number} / ${themeOf(p.id)}</p><h3><a class="card-link" href="work/${p.id}/">${p.title}</a></h3><p class="subtitle">${p.subtitle}</p><p class="summary">${p.summary}</p><span class="text-link card-cue" aria-hidden="true">Read case study ${arrow}</span><p class="project-meta">${p.meta}</p></div></article>`;
 }
 
-const related = {
-  parallax: ['enactivecanvas', 'What if you could show the AI exactly which notes matter?'],
-  enactivecanvas: ['virt-lab', 'What changes when a team of AI agents shares the same spatial workspace?'],
-  'virt-lab': ['prediction-to-execution', 'How can we check whether a model’s proposed action will actually run?'],
-  'prediction-to-execution': ['hidden-in-plain-text', 'How do you trace an unreliable answer back to the evidence a model received?'],
-  'hidden-in-plain-text': ['consentdiff', 'How can an audit connect what a website says with what it actually does?'],
-  consentdiff: ['parallax', 'How can people trace an AI’s interpretation back to what they did on screen?']
-};
-
 export function caseStudy(p) {
-  const [relatedId, connection] = related[p.id];
-  const next = projects.find(project => project.id === relatedId);
-  const nextFigure = next.image || next.teaser;
   const brief=briefs[p.id];
   return `<article class="case-study case-compact case-editorial" data-project="${p.id}">
     <a class="back-link" href="#project-${p.id}"><span aria-hidden="true">←</span> All work</a>
@@ -103,7 +92,7 @@ export function caseStudy(p) {
       const cites=publications.filter(pub=>pub.project===p.id && pub.bibtex);
       return `<section class="case-sources" id="case-sources" aria-labelledby="sources-title"><h2 id="sources-title" class="eyebrow">Paper &amp; sources</h2>${links.length?`<div class="evidence-links">${links.map(l=>external(l.url,l.label)).join('')}</div>`:''}<p class="source-note">${p.source}</p>${cites.length?fold({cls:'cite-detail', kind:'Cite', title:'BibTeX', meta:`${cites.length} record${cites.length===1?'':'s'} to copy`, body:cites.map(citeBlock).join('')}):''}</section>`;
     })()}
-    <nav class="case-navigation" aria-label="Related work"><a class="next-project-link" href="work/${next.id}/"><img src="${nextFigure.preview || nextFigure.src}" alt="" width="${nextFigure.width}" height="${nextFigure.height}" loading="lazy"><span class="related-copy"><span class="eyebrow">Related work</span><strong>${next.title}</strong><span class="next-project-subtitle">${connection}</span></span><span class="next-project-arrow" aria-hidden="true">↗</span></a></nav>
+    ${story(p)}
   </article>`.replace(/^[ \t]+$/gm, '');
 }
 
